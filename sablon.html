@@ -219,7 +219,7 @@ const pct=id=>Math.round((haladas[id]||0)*100);
 function kep(t,sizes,{eager=false,alt=''}={}){
   if(!t.kep)return `<span class="ures">${ORN}</span>`;
   const b=esc(t.kep);
-  return `<img src="${b}-640.jpg" srcset="${b}-320.jpg 320w, ${b}-640.jpg 640w, ${b}-1100.jpg 1100w" sizes="${sizes}" width="${t.w}" height="${t.h}" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+  return `<img src="${b}-640.jpg" srcset="${b}-320.jpg 320w, ${b}-640.jpg 640w, ${b}-1100.jpg 1100w" sizes="${sizes}" width="${t.w}" height="${t.h}" alt="${esc(alt)}"${t.h>t.w?' style="object-position:center 12%"':''} ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 }
 function allapot(t){
   const p=pct(t.id);

@@ -23,6 +23,7 @@ META = {
 # képaláírás (a Facebook-bejegyzésben megadott fotóadat)
 KEPALA = {
     "01": "Fotó: Kapás Józsefné Erika",
+    "05": "Kismenyasszony, elsőáldozáskor",
     "06": "Hortobágyi halastó, 2025. február 1.",
 }
 
@@ -32,6 +33,7 @@ ALT = {
     "02": "Sárga falú falusi templom tornya két fenyő között, előtte kőkereszt",
     "03": "Filmjelenet: kalapos, betyárruhás férfi beszél egy fiatal lánnyal",
     "04": "A Kaparó Csárda fehér épülete cégtáblával, előtte faasztalok és padok",
+    "05": "Régi fekete-fehér fénykép: kislány fehér ruhában, fátyollal, imára kulcsolt kézzel, elsőáldozáskor",
     "06": "Nádbugák ellenfényben, a nap alacsonyan áll a víz fölött",
     "07": "Naplemente a pusztai halastó fölött, a vízen és az égen madárcsapat",
     "08": "Kendős idős asszony dohányleveleket tör a virágzó dohányföldön",
