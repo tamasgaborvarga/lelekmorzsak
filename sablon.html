@@ -107,6 +107,7 @@ h1:focus{outline:none}
 .cikk h3{font:700 23px/1.12 var(--f-cim);margin:0 0 4px;text-wrap:balance;transition:color var(--t)}
 .cikk .al{font:400 17px/1.3 var(--f-cim);color:var(--soft);margin:0 0 6px}
 .cikk .ki{margin:0;color:var(--soft);font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sor time::after,.ameta time::after{content:"·";margin-left:12px}
 .sor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font:500 13px/1.3 var(--f-ui);color:var(--soft)}
 .halad{display:block;width:64px;height:2px;background:var(--line)}
 .halad i{display:block;height:100%;background:var(--ochre)}
@@ -176,7 +177,10 @@ h1:focus{outline:none}
 .cfej .al{font:400 clamp(20px,5.4vw,28px)/1.25 var(--f-cim);color:var(--soft);margin:0 0 20px;text-wrap:balance}
 .byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);font:500 13px/1.4 var(--f-ui);color:var(--soft)}
 .cfej .al+.byline{margin-top:0}
-.byline span:first-child{color:var(--ink)}
+.byline{justify-content:flex-start}
+.byline span:first-child{color:var(--ink);flex-basis:100%}
+.byline time::after{content:"·";margin-left:12px}
+@media(min-width:980px){.olv .byline time::after{content:none}.olv .byline span:first-child{flex-basis:auto}}
 .fejsor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:16px}
 .menu{display:flex;gap:20px}
 .hamb{display:none}
@@ -285,7 +289,9 @@ h1:focus{outline:none}
   .bev{max-width:44em;padding:48px 0 16px}
   .bevszov{font-size:28px}
   .beval{margin-top:12px}
-  .asor{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 132px;column-gap:36px;align-items:baseline;padding:22px 0 24px}
+  .ameta time::after{content:none}
+  .ameta{flex-direction:column;align-items:flex-end;gap:4px}
+  .asor{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 150px;column-gap:36px;align-items:baseline;padding:22px 0 24px}
   .acim h3{font-size:26px}
   .aki{-webkit-line-clamp:2}
   .ameta{justify-content:flex-end;text-align:right}
@@ -302,7 +308,7 @@ h1:focus{outline:none}
   .olv .cfej h1{font-size:clamp(48px,4.6vw,72px);line-height:1.02;text-wrap:balance;margin-bottom:14px}
   .olv .cfej .al{margin:0 auto}
   .olv .byline{justify-content:center;align-items:center;gap:14px;margin:28px auto 0;padding:0;border:0;font-size:14px}
-  .olv .byline span+span::before{content:"";display:inline-block;width:4px;height:4px;margin:0 14px 2px 0;border-radius:50%;background:var(--terra);vertical-align:middle}
+  .olv .byline>*+*::before{content:"";display:inline-block;width:4px;height:4px;margin:0 14px 2px 0;border-radius:50%;background:var(--terra);vertical-align:middle}
   .olv .byline span:first-child{font-weight:600}
   .olv .cfoto{max-width:var(--wide);margin:44px auto 0}
   .olv .cfoto img{aspect-ratio:2/1}
@@ -375,7 +381,7 @@ function kartya(t,lead){
     <span class="kep">${kep(t,sizes,{eager:lead})}</span>
     <div class="szov"><h3>${esc(t.cim)}</h3>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
     <p class="ki">${esc(kiv(t,lead?700:260))}</p>
-    <p class="sor"><span>${t.perc} perc olvasás</span>${allapot(t)}</p></div>
+    <p class="sor"><time datetime="${t.datum}">${t.dszov}</time><span>${t.perc} perc olvasás</span>${allapot(t)}</p></div>
   </a>`;
 }
 function menu(fej){
@@ -421,7 +427,7 @@ function kezdolap(fokusz){
     <ol class="arch">${archiv.map(t=>`<li><a class="asor" href="#olvas-${t.id}" data-id="${t.id}">
       <span class="acim"><h3>${esc(t.cim)}</h3>${t.alcim?`<span class="al">${esc(t.alcim)}</span>`:''}</span>
       <span class="aki">${esc(kiv(t,260))}</span>
-      <span class="ameta"><span>${t.perc} perc</span>${allapot(t)}</span></a></li>`).join('')}</ol>
+      <span class="ameta"><time datetime="${t.datum}">${t.dszov}</time><span>${t.perc} perc</span>${allapot(t)}</span></a></li>`).join('')}</ol>
   </section>`:''}
   </main>
   </div>${lablec()}`;
@@ -462,7 +468,7 @@ function olvaso(t,fokuszal){
     <article class="olv">
       <header class="cfej">
         <h1 tabindex="-1">${esc(t.cim)}</h1>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
-        <p class="byline"><span>${SZERZO}</span><span>${t.perc} perc olvasás</span></p>
+        <p class="byline"><span>${SZERZO}</span><time datetime="${t.datum}">${t.dszov}</time><span>${t.perc} perc olvasás</span></p>
       </header>
       ${t.kep?`<figure class="cfoto">${kep(t,'(min-width:1000px) 960px, 100vw',{eager:true,alt:t.alt})}${t.fel?`<figcaption>${esc(t.fel)}</figcaption>`:''}</figure>`:''}
       <div class="szoveg" id="szoveg" style="--k:${MERETEK[meret]}">${t.p.map(bekezdes).join('')}</div>

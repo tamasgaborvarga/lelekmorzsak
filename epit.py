@@ -92,6 +92,15 @@ def minta_svg():
     return "data:image/svg+xml," + quote(svg, safe="=:/' ,.()-")
 
 
+# megjelenés dátuma a Lélekmorzsák Facebook-oldalon (a bejegyzések akadálymentes időbélyegéből, 2026-12-09)
+DATUM = {"05": "2026-06-05", "10": "2025-12-29", "09": "2025-08-24", "08": "2025-05-10", "01": "2025-03-23",
+         "02": "2025-02-28", "03": "2025-02-23", "04": "2025-02-14", "07": "2025-02-14", "06": "2025-02-14"}
+HONAP = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"]
+for t in tortenetek:
+    d = DATUM.get(f"{t['id']:02d}", "")
+    t["datum"] = d
+    t["dszov"] = f"{d[:4]}. {HONAP[int(d[5:7]) - 1]} {int(d[8:])}." if d else ""
+
 # megjelenési sorrend a Facebook-oldalon (a bejegyzésazonosítók sorrendje), legújabb elöl
 SORREND = ["05", "10", "09", "08", "01", "02", "03", "04", "07", "06"]
 tortenetek.sort(key=lambda t: SORREND.index(f"{t['id']:02d}") if f"{t['id']:02d}" in SORREND else 99)
@@ -127,7 +136,7 @@ def link(t):
 def kartya(t, n):
     return (f'<a class="cikk" href="{link(t)}"><span class="kep">{kepcimke(t, "(min-width:700px) 46vw, 88px")}</span>'
             f'<div class="szov"><h3>{e(t["cim"])}</h3>' + (f'<p class="al">{e(t["alcim"])}</p>' if t["alcim"] else "")
-            + f'<p class="ki">{e(kivonat(t, n))}</p><p class="sor"><span>{t["perc"]} perc olvasás</span></p></div></a>')
+            + f'<p class="ki">{e(kivonat(t, n))}</p><p class="sor"><time datetime="{t["datum"]}">{t["dszov"]}</time><span>{t["perc"]} perc olvasás</span></p></div></a>')
 
 LAB = (f'<footer class="lab lap"><div class="vv"></div><div class="labsor"><div><p class="labcim">Lélekmorzsák</p>'
        f'<p>{ALCIM}</p></div><nav class="menu"><a class="link" href="./#tortenetek">Történetek</a>'
@@ -147,7 +156,7 @@ def elo_kezdolap():
             '<section><h2 class="rovat felirat">Archívum</h2><ol class="arch">'
             + "".join(f'<li><a class="asor" href="{link(t)}"><span class="acim"><h3>{e(t["cim"])}</h3>'
                       + (f'<span class="al">{e(t["alcim"])}</span>' if t["alcim"] else "")
-                      + f'</span><span class="aki">{e(kivonat(t, 260))}</span><span class="ameta"><span>{t["perc"]} perc</span></span></a></li>'
+                      + f'</span><span class="aki">{e(kivonat(t, 260))}</span><span class="ameta"><time datetime="{t["datum"]}">{t["dszov"]}</time><span>{t["perc"]} perc</span></span></a></li>'
                       for t in archiv) + '</ol></section></main></div>' + LAB + '</div>\n')
 
 def elo_tortenet(t, i):
@@ -161,7 +170,7 @@ def elo_tortenet(t, i):
     return ('<div id="app"><header class="sav"><div class="savsor"><a class="gomb" href="./">‹ Lélekmorzsák</a></div></header>'
             '<main class="lap"><article class="olv"><header class="cfej">'
             f'<h1>{e(t["cim"])}</h1>' + (f'<p class="al">{e(t["alcim"])}</p>' if t["alcim"] else "")
-            + f'<p class="byline"><span>{SZERZO}</span><span>{t["perc"]} perc olvasás</span></p></header>{figura}'
+            + f'<p class="byline"><span>{SZERZO}</span><time datetime="{t["datum"]}">{t["dszov"]}</time><span>{t["perc"]} perc olvasás</span></p></header>{figura}'
             f'<div class="szoveg">{bek}</div></article>'
             f'<nav class="lapoz" aria-label="További történetek">{lp(elozo, "Előző történet", "elozo")}{lp(kov, "Következő történet", "kov")}</nav>'
             '</main>' + LAB + '</div>\n')
