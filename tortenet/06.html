@@ -68,16 +68,22 @@ h1:focus{outline:none}
 .fej .orn{margin:10px 0 10px}
 .fzar{border-bottom:3px double var(--rule)}
 
-/* mobilon egyszerűbb lapfej: cím + menügomb, alatta az alcím, egyetlen vonal */
-@media(max-width:699px){
-  .fej{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
-  .fej>.vv,.fej>.orn{display:none}
-  .fejsor{align-items:center}
-  .fej h1{font-size:30px;margin:0;letter-spacing:-.015em}
-  .js .fej .hamb{margin:0 -10px 0 0}
-  .fej .alcim{font-size:14.5px;margin-top:6px;max-width:none}
-  .fzar{border-bottom:1px solid var(--rule);margin-top:14px}
-  .bev{padding-top:24px}
+/* letisztult lapfej minden méreten: cím + alcím balra, menü jobbra, egyetlen vonal */
+.fej{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.fej>.vv,.fej>.orn{display:none}
+.fej .fejsor{align-items:center}
+.fej h1{font-size:30px;margin:0;letter-spacing:-.015em}
+.js .fej .hamb{margin:0 -10px 0 0}
+.fej .alcim{font-size:14.5px;margin-top:6px;max-width:none}
+.fzar{border-bottom:1px solid var(--rule);margin-top:14px}
+.bev{padding-top:24px}
+@media(min-width:700px){
+  .fej{padding-top:28px}
+  .fej .fejsor{align-items:end}
+  .fej h1{font-size:40px}
+  .fej .alcim{font-size:16px;margin-top:4px}
+  .js .fej .menu,.js .fej .menu.nyitva{margin:0 0 -6px}
+  .fzar{margin-top:20px}
 }
 
 /* ---------- folytatás ---------- */
