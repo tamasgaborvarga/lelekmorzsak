@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lélekmorzsák</title>
+<meta name="claude:search" content="Lélekmorzsák: telefonra és asztali gépre tervezett olvasófelület elbeszélésekhez és novellákhoz, falusi gyerekkori emlékekről. Világos, újságszerű lapon olvasható: fejléc vonalakkal, tartalomjegyzék cikkek módjára, nagy címek és hasábszerű szöveg. A felület megjegyzi, hol tart az olvasó, és állítható a betűméret; mint egy irodalmi melléklet vagy e-könyv olvasó, meleg földszínű díszítéssel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  meghitt, de rendezett: egy család emlékei, újság irodalmi mellékletének hangján
+   IDEA   vasárnapi irodalmi melléklet: newsprint papír, fejléc vastag-vékony vonalakkal, cikkek vonallal elválasztva
+   PICTURE a lapfej (nagy cím, lótusz-mandala dísz a vonalak között) és a cikkfej; a borítókockák terrakotta mandalamintával
+   COLOUR világos newsprint, majdnem fekete tinta, terrakotta és okker csak kiemelésre (kezdőbetű, díszek, haladás)
+   TYPE   Playfair Display a címekhez, Newsreader a szöveghez (újságolvasásra rajzolt betű)
+   LAYOUT telefonon egy hasáb; a vezető novella nagyobb, a többi vonalakkal elválasztott sor; olvasóoszlop 36em */
+:root{color-scheme:light;--bg:#f4eee2;--paper:#faf6ee;--ink:#1e1913;--soft:#5f5446;--line:#d9ccb5;--rule:#1e1913;--terra:#a3431f;--ochre:#c48a2c;--tile:#ecdfc6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;font-synthesis:none;overflow-x:clip}
+button{font:inherit;color:inherit}
+:root{--mt:url("/*MINTA*/")}
+.tile{background-color:var(--tile);background-image:var(--mt);background-size:40px 40px;border:1px solid var(--line)}
+.lap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 64px max(5vw,16px,env(safe-area-inset-left,0px))}
+.fej{padding-top:calc(env(safe-area-inset-top,0px) + 22px);text-align:center}
+.vv{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:7px}
+.fej h1{font:900 clamp(42px,12.2vw,128px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.025em;margin:18px 0 8px}
+.alcim{font:400 clamp(17px,4.6vw,24px)/1.3 "Playfair Display",Georgia,serif;color:var(--soft);margin:0 auto 2px;max-width:24em;text-wrap:balance}
+.orn{display:flex;align-items:center;gap:12px;color:var(--terra);margin:6px 0 14px}
+.orn::before,.orn::after{content:"";flex:1;border-top:1px solid var(--line)}
+.orn svg{width:30px;height:30px;flex:none}
+.fsor{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--rule);border-bottom:3px double var(--rule);padding:7px 0;font-size:15px;color:var(--soft);text-align:left}
+.folyt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);padding:12px 14px;margin:22px 0 4px;cursor:pointer}
+.folyt .tile{width:46px;height:46px;flex:none}
+.folyt b{font:700 18px/1.25 "Playfair Display",Georgia,serif;display:block}
+.folyt span{color:var(--soft);font-size:15px}
+.nyil{margin-left:auto;font:700 28px/1 "Playfair Display",serif;color:var(--terra)}
+.rovat{font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin:26px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.lista{margin:0;padding:0;list-style:none}
+.lista li{border-bottom:1px solid var(--line)}
+.cikk{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:16px;width:100%;text-align:left;background:none;border:0;padding:18px 0;cursor:pointer}
+.cikk .tile{height:84px;order:2}
+.foto{display:block;width:100%;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
+.vezeto .cikk .tile.foto{height:auto;aspect-ratio:4/3;min-height:0}
+.cfoto{margin:18px 0 0;border:1px solid var(--line);background:var(--tile)}
+.cfoto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
+.cikk h3{font:700 23px/1.12 "Playfair Display",Georgia,serif;margin:0 0 4px;text-wrap:balance}
+.cikk .al{display:block;font:400 17px/1.3 "Playfair Display",Georgia,serif;color:var(--soft);margin-bottom:6px}
+.cikk .ki{color:var(--soft);font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cikk:hover h3{color:var(--terra)}
+.vezeto .cikk{grid-template-columns:minmax(0,1fr);padding-top:20px}
+.vezeto .cikk .tile{height:120px;order:-1}
+.vezeto .cikk h3{font-size:clamp(30px,8.5vw,40px);line-height:1.05}
+.vezeto .cikk .ki{-webkit-line-clamp:4;color:var(--ink);font-size:17px}
+.vezeto .cikk .ki::first-letter{float:left;font:900 3.1em/.8 "Playfair Display",serif;color:var(--terra);margin:.06em .07em 0 0}
+.sor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:14px;color:var(--soft)}
+.perc{white-space:nowrap}
+.halad{flex:0 1 120px;height:3px;background:var(--line)}
+.halad i{display:block;height:100%;background:var(--ochre)}
+.lab{margin-top:30px;color:var(--soft);font-size:14px;text-align:center}
+.sav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.gomb{min-width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0 10px;font-size:16px;color:var(--terra)}
+.gomb:hover{background:var(--tile)}
+.savcim{flex:1;font:700 16px/1.3 "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;opacity:0;transition:opacity .2s}
+.sav.lent .savcim{opacity:1}
+.csik{position:absolute;left:0;bottom:-2px;height:3px;background:var(--ochre);width:0}
+.meret{display:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:57px;z-index:4}
+.meret.nyitva{display:flex}
+.meret button{border:1px solid var(--line);background:var(--paper);height:44px;padding:0 16px;cursor:pointer}
+.meret button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.cfej{max-width:36em;margin:0 auto;padding:28px 0 0}
+.cfej .rov{font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin:0 0 10px}
+.cfej h1{font:900 clamp(40px,11vw,62px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.cfej .al{font:400 clamp(20px,5.4vw,26px)/1.25 "Playfair Display",Georgia,serif;color:var(--soft);margin:0 0 14px}
+.cfej .meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);padding:7px 0;font-size:15px;color:var(--soft)}
+article{max-width:36em;margin:0 auto;padding:24px 0 16px;font-size:var(--fs,19px);line-height:1.68}
+article p{margin:0;text-indent:1.4em;text-wrap:pretty;hyphens:manual}
+article p.p0{text-indent:0}
+article p.p0::first-letter{float:left;font:900 3.5em/.8 "Playfair Display",Georgia,serif;color:var(--terra);margin:.07em .08em 0 0}
+article p.be{text-indent:0;margin:.5em 0 .5em 1.4em}
+article p.be+p:not(.be){margin-top:.5em}
+article p.dal{text-indent:0;margin:1.1em 0;padding:.7em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-family:"Playfair Display",Georgia,serif}
+.vege{max-width:36em;margin:0 auto;text-align:center}
+.vege .orn{margin:26px 0 6px}
+.vege p{color:var(--soft);margin:0 0 24px}
+.kov{display:block;width:100%;text-align:left;background:var(--paper);border:0;border-top:3px solid var(--rule);padding:16px 16px 20px;cursor:pointer}
+.kov small{display:block;font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin-bottom:6px}
+.kov b{display:block;font:700 26px/1.1 "Playfair Display",Georgia,serif;text-wrap:balance}
+.vissza{margin-top:18px;border:1px solid var(--ink);background:none;height:44px;padding:0 20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media(min-width:700px){.cikk{grid-template-columns:minmax(0,1fr) 120px}.cikk .tile{height:110px}}
+@media(min-width:700px) and (max-width:979px){.vezeto .cikk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.vezeto .cikk .tile.foto,.vezeto .cikk .tile{order:2;aspect-ratio:auto;height:100%;min-height:240px}}
+@media(min-width:980px){
+.lap{max-width:1200px}
+.fej{padding-top:34px}
+.fsor{font-size:16px}
+.folyt{max-width:560px}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
+.lista li{border-bottom:1px solid var(--line)}
+.lista li:not(.vezeto){padding:0 28px}
+.lista li:not(.vezeto):nth-child(even){border-right:1px solid var(--line);padding-left:0}
+.lista li:not(.vezeto):nth-child(odd){padding-right:0}
+.vezeto{grid-column:1/-1}
+.vezeto .cikk{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;padding:28px 0 32px}
+.vezeto .cikk .tile,.vezeto .cikk .tile.foto{order:-1;height:auto;aspect-ratio:4/3}
+.vezeto .cikk h3{font-size:52px;line-height:1.02}
+.vezeto .cikk .al{font-size:24px;margin-bottom:14px}
+.vezeto .cikk .ki{-webkit-line-clamp:9;font-size:18px;line-height:1.6}
+.vezeto .cikk>span:last-child{display:flex;flex-direction:column;justify-content:center}
+.lista li:not(.vezeto) .cikk{grid-template-columns:minmax(0,1fr);padding:26px 0 28px}
+.lista li:not(.vezeto) .cikk .tile{order:-1;height:auto;aspect-ratio:16/10}
+.lista li:not(.vezeto) .cikk h3{font-size:30px}
+.lista li:not(.vezeto) .cikk .ki{-webkit-line-clamp:3}
+.cfej{max-width:960px;padding-top:48px}
+.cfej h1{font-size:76px}
+.cfej .al{font-size:30px}
+.cfoto img{aspect-ratio:16/9}
+article{padding-top:40px}
+.vege{max-width:960px}
+.kov{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:end;padding:22px 24px 26px}
+.kov b{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="lap"><header class="fej"><div class="vv"></div><h1>Lélekmorzsák</h1></header></div></div>
+<script>
+{
+const T=/*ADAT*/[];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const tar={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MERETEK=[17,19,21,23];
+const ORN=`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="20" cy="11" rx="3.4" ry="8" transform="rotate(${a} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="3.2"/></g><circle cx="20" cy="20" r="1.3" fill="currentColor"/></svg>`;
+let haladas=tar.get('nv-haladas',{});
+let utolso=tar.get('nv-utolso',null);
+let meret=tar.get('nv-meret',1);
+const pct=id=>Math.round((haladas[id]||0)*100);
+const osszPerc=T.reduce((a,t)=>a+t.perc,0);
+const SZAM=['nulla','Egy','Két','Három','Négy','Öt','Hat','Hét','Nyolc','Kilenc','Tíz'];
+
+function kocka(t){
+  return t.kep?`<img class="tile foto" src="${esc(t.kep)}" alt="" loading="lazy" decoding="async">`:`<span class="tile" aria-hidden="true"></span>`;
+}
+function tetel(t){
+  return `<button class="cikk" data-id="${t.id}">
+    ${kocka(t)}
+    <span><h3>${esc(t.cim)}</h3>${t.alcim?`<span class="al">${esc(t.alcim)}</span>`:''}
+    <span class="ki">${esc(t.p[0])}</span>
+    <span class="sor"><span class="perc">${t.perc} perc olvasás</span>${pct(t.id)>0?`<span class="halad" aria-label="${pct(t.id)}% elolvasva"><i style="width:${pct(t.id)}%"></i></span><span>${pct(t.id)}%</span>`:''}</span></span>
+  </button>`;
+}
+
+function kezdolap(){
+  document.title='Lélekmorzsák';
+  const u=T.find(t=>t.id===utolso&&pct(t.id)>2&&pct(t.id)<98);
+  const [elso,...tobbi]=T;
+  app.innerHTML=`<div class="lap">
+  <header class="fej"><div class="vv"></div>
+    <h1>Lélekmorzsák</h1>
+    <p class="alcim">Elbeszélések, novellák Vargáné Balogh Irén tollából</p>
+    <div class="orn">${ORN}</div>
+    <div class="fsor"><span>${SZAM[T.length]||T.length} történet</span><span>Összesen kb. ${osszPerc} perc olvasás</span></div>
+  </header>
+  ${u?`<button class="folyt" data-id="${u.id}">${kocka(u)}<span><b>Folytatás: ${esc(u.cim)}</b><span>${pct(u.id)}%-nál tartasz</span></span><span class="nyil" aria-hidden="true">›</span></button>`:''}
+  <p class="rovat">Tartalom</p>
+  <ul class="lista"><li class="vezeto">${tetel(elso)}</li>${tobbi.map(t=>`<li>${tetel(t)}</li>`).join('')}</ul>
+  <p class="lab">A felület megjegyzi, hol tartasz az olvasásban.</p>
+  </div>`;
+  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{location.hash='olvas-'+b.dataset.id});
+  window.scrollTo(0,0);
+}
+
+function bekezdes(p,i){
+  let c=i===0?'p0':'';
+  if(/^„.*”$/.test(p)&&p.length<220&&i>0)c='dal';
+  else if(/^[—–]/.test(p))c='be';
+  return `<p class="${c}">${esc(p)}</p>`;
+}
+
+function olvaso(t){
+  document.title=t.cim;
+  const i=T.indexOf(t),kov=T[(i+1)%T.length];
+  app.innerHTML=`
+  <div class="sav" id="sav"><button class="gomb" id="vissza" aria-label="Vissza a tartalomhoz">‹ Tartalom</button>
+    <span class="savcim">${esc(t.cim)}</span>
+    <button class="gomb" id="aa" aria-label="Betűméret" aria-expanded="false">Aa</button><span class="csik" id="csik"></span></div>
+  <div class="meret" id="meret">${MERETEK.map((m,j)=>`<button data-m="${j}" aria-pressed="${j===meret}" style="font-size:${13+j*2}px">${['Kicsi','Közepes','Nagy','Nagyon nagy'][j]}</button>`).join('')}</div>
+  <div class="lap">
+  <header class="cfej">
+    <p class="rov">Novella</p>
+    <h1>${esc(t.cim)}</h1>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
+    <div class="meta"><span>${i+1}. történet</span><span class="perc">${t.perc} perc olvasás</span></div>
+    ${t.kep?`<figure class="cfoto"><img src="${esc(t.kep)}" alt=""></figure>`:''}
+  </header>
+  <article id="szoveg" style="--fs:${MERETEK[meret]}px">${t.p.map(bekezdes).join('')}</article>
+  <section class="vege">
+    <div class="orn">${ORN}</div>
+    <p>Vége</p>
+    ${kov.id!==t.id?`<button class="kov" id="kov"><small>Következő novella</small><b>${esc(kov.cim)}</b></button>`:''}
+    <button class="vissza" id="vissza2">Vissza a tartalomhoz</button>
+  </section>
+  </div>`;
+  const sav=document.getElementById('sav'),csik=document.getElementById('csik'),panel=document.getElementById('meret'),aa=document.getElementById('aa');
+  document.getElementById('vissza').onclick=document.getElementById('vissza2').onclick=()=>{location.hash=''};
+  const k=document.getElementById('kov');if(k)k.onclick=()=>{haladas[kov.id]=0;tar.set('nv-haladas',haladas);location.hash='olvas-'+kov.id};
+  aa.onclick=()=>{const ny=panel.classList.toggle('nyitva');aa.setAttribute('aria-expanded',ny)};
+  panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const arany=aranyMost();meret=+b.dataset.m;tar.set('nv-meret',meret);
+    document.getElementById('szoveg').style.setProperty('--fs',MERETEK[meret]+'px');
+    panel.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    gorget(arany);
+  });
+  utolso=t.id;tar.set('nv-utolso',utolso);
+  let idoz=0;
+  const frissit=()=>{
+    const a=aranyMost();csik.style.width=(a*100)+'%';sav.classList.toggle('lent',window.scrollY>200);
+    clearTimeout(idoz);idoz=setTimeout(()=>{if(aktiv===t.id){haladas[t.id]=a;tar.set('nv-haladas',haladas)}},250);
+  };
+  onScroll=frissit;
+  const mentett=haladas[t.id]||0;
+  gorget(mentett>0.98?0:mentett);
+  frissit();
+}
+function aranyMost(){const h=document.documentElement.scrollHeight-window.innerHeight;return h>0?Math.min(1,Math.max(0,window.scrollY/h)):0}
+function gorget(a){requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-window.innerHeight;window.scrollTo(0,Math.round(a*h))})}
+
+let onScroll=null,aktiv=null;
+window.addEventListener('scroll',()=>{if(onScroll)onScroll()},{passive:true});
+function utvonal(){
+  const m=/^#olvas-(\d+)$/.exec(location.hash);
+  const t=m&&T.find(x=>x.id===+m[1]);
+  onScroll=null;
+  if(t){aktiv=t.id;olvaso(t)}else{aktiv=null;kezdolap()}
+}
+window.addEventListener('hashchange',utvonal);
+utvonal();
+}
+</script>
+</body>
+</html>
