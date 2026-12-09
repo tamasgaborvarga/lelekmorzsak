@@ -92,6 +92,10 @@ def minta_svg():
     return "data:image/svg+xml," + quote(svg, safe="=:/' ,.()-")
 
 
+# megjelenési sorrend a Facebook-oldalon (a bejegyzésazonosítók sorrendje), legújabb elöl
+SORREND = ["05", "10", "09", "08", "01", "02", "03", "04", "07", "06"]
+tortenetek.sort(key=lambda t: SORREND.index(f"{t['id']:02d}") if f"{t['id']:02d}" in SORREND else 99)
+
 adat = json.dumps(tortenetek, ensure_ascii=False).replace("</", "<\\/")
 html = (ALAP / "sablon.html").read_text(encoding="utf-8").replace("/*ADAT*/[]", adat).replace("/*MINTA*/", minta_svg())
 (ALAP / "index.html").write_text(html, encoding="utf-8")
