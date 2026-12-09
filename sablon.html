@@ -3,240 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lélekmorzsák</title>
-<meta name="claude:search" content="Lélekmorzsák: telefonra és asztali gépre tervezett olvasófelület elbeszélésekhez és novellákhoz, falusi gyerekkori emlékekről. Világos, újságszerű lapon olvasható: fejléc vonalakkal, tartalomjegyzék cikkek módjára, nagy címek és hasábszerű szöveg. A felület megjegyzi, hol tart az olvasó, és állítható a betűméret; mint egy irodalmi melléklet vagy e-könyv olvasó, meleg földszínű díszítéssel.">
+<title>Lélekmorzsák – Elbeszélések, novellák Vargáné Balogh Irén tollából</title>
+<meta name="description" content="Lélekmorzsák: elbeszélések, novellák Vargáné Balogh Irén tollából – falusi gyerekkori történetek, nyugodt, újságszerű olvasófelületen.">
+<meta name="theme-color" content="#f4eee2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lélekmorzsák">
+<meta property="og:description" content="Elbeszélések, novellák Vargáné Balogh Irén tollából">
+<meta property="og:image" content="https://tamasgaborvarga.github.io/lelekmorzsak/kep/01-1100.jpg">
+<meta property="og:locale" content="hu_HU">
+<meta name="claude:search" content="Lélekmorzsák: telefonra és asztali gépre tervezett irodalmi olvasófelület elbeszélésekhez és novellákhoz, falusi gyerekkori emlékekről. Világos, újságszerű lap: balra zárt fejléc vonalakkal, vezető cikk nagy képpel, tartalomjegyzék hasábokban, kényelmes olvasóhasáb, haladásjelző, előző/következő történet, megosztás, állítható betűméret; meleg földszínű, terrakotta kiemelésekkel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f4eee2'/%3E%3Cg fill='none' stroke='%23a3431f' stroke-width='2.2'%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(300 20 20)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE  meghitt, de rendezett: egy család emlékei, újság irodalmi mellékletének hangján
-   IDEA   vasárnapi irodalmi melléklet: newsprint papír, fejléc vastag-vékony vonalakkal, cikkek vonallal elválasztva
-   PICTURE a lapfej (nagy cím, lótusz-mandala dísz a vonalak között) és a cikkfej; a borítókockák terrakotta mandalamintával
-   COLOUR világos newsprint, majdnem fekete tinta, terrakotta és okker csak kiemelésre (kezdőbetű, díszek, haladás)
-   TYPE   Playfair Display a címekhez, Newsreader a szöveghez (újságolvasásra rajzolt betű)
-   LAYOUT telefonon egy hasáb; a vezető novella nagyobb, a többi vonalakkal elválasztott sor; olvasóoszlop 36em */
-:root{color-scheme:light;--bg:#f4eee2;--paper:#faf6ee;--ink:#1e1913;--soft:#5f5446;--line:#d9ccb5;--rule:#1e1913;--terra:#a3431f;--ochre:#c48a2c;--tile:#ecdfc6}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Newsreader,Georgia,serif;font-synthesis:none;overflow-x:clip}
-button{font:inherit;color:inherit}
-:root{--mt:url("/*MINTA*/")}
-.tile{background-color:var(--tile);background-image:var(--mt);background-size:40px 40px;border:1px solid var(--line)}
-.lap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 64px max(5vw,16px,env(safe-area-inset-left,0px))}
-.fej{padding-top:calc(env(safe-area-inset-top,0px) + 22px);text-align:left}
-.fej .alcim{margin-left:0}
-.fej .orn::before{display:none}
-.vv{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:7px}
-.fej h1{font:900 clamp(38px,10.5vw,84px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.025em;margin:14px 0 6px}
-.alcim{font:400 clamp(15px,4vw,19px)/1.35 "Playfair Display",Georgia,serif;color:var(--soft);margin:0 auto 2px;max-width:24em;text-wrap:balance}
-.orn{display:flex;align-items:center;gap:12px;color:var(--terra);margin:4px 0 10px}
-.fzar{border-bottom:3px double var(--rule)}
-.orn::before,.orn::after{content:"";flex:1;border-top:1px solid var(--line)}
-.orn svg{width:30px;height:30px;flex:none}
-.fsor{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--rule);border-bottom:3px double var(--rule);padding:7px 0;font-size:15px;color:var(--soft);text-align:left}
-.folyt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);padding:12px 14px;margin:22px 0 4px;cursor:pointer}
-.folyt .tile{width:46px;height:46px;flex:none}
-.folyt b{font:700 18px/1.25 "Playfair Display",Georgia,serif;display:block}
-.folyt span{color:var(--soft);font-size:15px}
-.nyil{margin-left:auto;font:700 28px/1 "Playfair Display",serif;color:var(--terra)}
-.rovat{font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin:26px 0 0;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-.lista{margin:0;padding:0;list-style:none}
-.lista li{border-bottom:1px solid var(--line)}
-.cikk{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:16px;width:100%;text-align:left;background:none;border:0;padding:18px 0;cursor:pointer}
-.cikk .tile{height:84px;order:2}
-.foto{display:block;width:100%;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
-.vezeto .cikk .tile.foto{height:auto;aspect-ratio:4/3;min-height:0}
-.cfoto{margin:18px 0 0;border:1px solid var(--line);background:var(--tile)}
-.cfoto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
-.cikk h3{font:700 23px/1.12 "Playfair Display",Georgia,serif;margin:0 0 4px;text-wrap:balance}
-.cikk .al{display:block;font:400 17px/1.3 "Playfair Display",Georgia,serif;color:var(--soft);margin-bottom:6px}
-.cikk .ki{color:var(--soft);font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cikk:hover h3{color:var(--terra)}
-.vezeto .cikk{grid-template-columns:minmax(0,1fr);padding-top:20px}
-.vezeto .cikk .tile{height:120px;order:-1}
-.vezeto .cikk h3{font-size:clamp(30px,8.5vw,40px);line-height:1.05}
-.vezeto .cikk .ki{-webkit-line-clamp:4;color:var(--ink);font-size:17px}
-.vezeto .cikk .ki::first-letter{float:left;font:900 3.1em/.8 "Playfair Display",serif;color:var(--terra);margin:.06em .07em 0 0}
-.sor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-size:14px;color:var(--soft)}
-.perc{white-space:nowrap}
-.halad{flex:0 1 120px;height:3px;background:var(--line)}
-.halad i{display:block;height:100%;background:var(--ochre)}
-.lab{margin-top:30px;color:var(--soft);font-size:14px;text-align:center}
-.sav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.gomb{min-width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0 10px;font-size:16px;color:var(--terra)}
-.gomb:hover{background:var(--tile)}
-.savcim{flex:1;font:700 16px/1.3 "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;opacity:0;transition:opacity .2s}
-.sav.lent .savcim{opacity:1}
-.csik{position:absolute;left:0;bottom:-2px;height:3px;background:var(--ochre);width:0}
-.meret{display:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:57px;z-index:4}
-.meret.nyitva{display:flex}
-.meret button{border:1px solid var(--line);background:var(--paper);height:44px;padding:0 16px;cursor:pointer}
-.meret button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
-.cfej{max-width:36em;margin:0 auto;padding:28px 0 0}
-.cfej .rov{font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin:0 0 10px}
-.cfej h1{font:900 clamp(40px,11vw,62px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-.cfej .al{font:400 clamp(20px,5.4vw,26px)/1.25 "Playfair Display",Georgia,serif;color:var(--soft);margin:0 0 14px}
-.cfej .meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);padding:7px 0;font-size:15px;color:var(--soft)}
-article{max-width:36em;margin:0 auto;padding:24px 0 16px;font-size:var(--fs,19px);line-height:1.68}
-article p{margin:0;text-indent:1.4em;text-wrap:pretty;hyphens:manual}
-article p.p0{text-indent:0}
-article p.p0::first-letter{float:left;font:900 3.5em/.8 "Playfair Display",Georgia,serif;color:var(--terra);margin:.07em .08em 0 0}
-article p.be{text-indent:0;margin:.5em 0 .5em 1.4em}
-article p.be+p:not(.be){margin-top:.5em}
-article p.dal{text-indent:0;margin:1.1em 0;padding:.7em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-family:"Playfair Display",Georgia,serif}
-.vege{max-width:36em;margin:0 auto;text-align:center}
-.vege .orn{margin:26px 0 6px}
-.vege p{color:var(--soft);margin:0 0 24px}
-.kov{display:block;width:100%;text-align:left;background:var(--paper);border:0;border-top:3px solid var(--rule);padding:16px 16px 20px;cursor:pointer}
-.kov small{display:block;font:600 15px/1.3 Newsreader,serif;color:var(--terra);margin-bottom:6px}
-.kov b{display:block;font:700 26px/1.1 "Playfair Display",Georgia,serif;text-wrap:balance}
-.vissza{margin-top:18px;border:1px solid var(--ink);background:none;height:44px;padding:0 20px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
-@media(min-width:700px){.cikk{grid-template-columns:minmax(0,1fr) 120px}.cikk .tile{height:110px}}
-@media(min-width:700px) and (max-width:979px){.vezeto .cikk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.vezeto .cikk .tile.foto,.vezeto .cikk .tile{order:2;aspect-ratio:auto;height:100%;min-height:240px}}
-@media(min-width:980px){
-.lap{max-width:1200px}
-.fej{padding-top:26px}
-.fsor{font-size:16px}
-.folyt{max-width:560px}
-.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0}
-.lista li{border-bottom:1px solid var(--line)}
-.lista li:not(.vezeto){padding:0 28px}
-.lista li:not(.vezeto):nth-child(even){border-right:1px solid var(--line);padding-left:0}
-.lista li:not(.vezeto):nth-child(odd){padding-right:0}
-.vezeto{grid-column:1/-1}
-.vezeto .cikk{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;padding:28px 0 32px}
-.vezeto .cikk .tile,.vezeto .cikk .tile.foto{order:-1;height:auto;aspect-ratio:4/3}
-.vezeto .cikk h3{font-size:52px;line-height:1.02}
-.vezeto .cikk .al{font-size:24px;margin-bottom:14px}
-.vezeto .cikk .ki{-webkit-line-clamp:9;font-size:18px;line-height:1.6}
-.vezeto .cikk>span:last-child{display:flex;flex-direction:column;justify-content:center}
-.lista li:not(.vezeto) .cikk{grid-template-columns:minmax(0,1fr);padding:26px 0 28px}
-.lista li:not(.vezeto) .cikk .tile{order:-1;height:auto;aspect-ratio:16/10}
-.lista li:not(.vezeto) .cikk h3{font-size:30px}
-.lista li:not(.vezeto) .cikk .ki{-webkit-line-clamp:3}
-.cfej{max-width:960px;padding-top:48px}
-.cfej h1{font-size:76px}
-.cfej .al{font-size:30px}
-.cfoto img{aspect-ratio:16/9}
-article{padding-top:40px}
-.vege{max-width:960px}
-.kov{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:end;padding:22px 24px 26px}
-.kov b{font-size:34px}
+/* VOICE   meghitt, de rendezett: egy család emlékei, irodalmi melléklet hangján
+   IDEA    vasárnapi irodalmi melléklet: newsprint papír, fejléc vastag-vékony vonalakkal, cikkek vonallal elválasztva
+   TYPE    Playfair Display címek · Newsreader folyószöveg · Libre Franklin a kezelőfelület apró feliratai
+   COLOUR  newsprint alap, majdnem fekete tinta; terrakotta a kiemelés, okker csak a haladás
+   LAYOUT  telefon: egy hasáb, kép a sor végén; 700px-től kéthasábos tartalom; 980px-től vezető cikk kép mellett
+   READ    olvasóhasáb 680px, 18/19/20px betű, 1.75 sorköz, bekezdésbehúzás (könyvszedés) */
+
+/* ---------- tokenek ---------- */
+:root{
+  color-scheme:light;
+  --bg:#f4eee2; --paper:#faf6ee; --tile:#ecdfc6;
+  --ink:#1e1913; --soft:#5f5446; --line:#d9ccb5; --rule:#1e1913;
+  --terra:#a3431f; --terra-d:#7f3216; --ochre:#c48a2c;
+  --f-cim:"Playfair Display",Georgia,serif;
+  --f-szov:Newsreader,Georgia,serif;
+  --f-ui:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5.6vw,40px);
+  --max:1200px; --wide:960px; --col:680px;
+  --fs:18px; --lh:1.75;
+  --ease:cubic-bezier(.2,.7,.2,1); --t:.18s;
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:700px){:root{--fs:19px}}
+@media(min-width:980px){:root{--fs:20px}}
+
+/* ---------- alap ---------- */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-szov);font-synthesis:none;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lap{max-width:var(--max);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
+.felirat{font:600 12px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.vv{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:7px}
+.orn{display:flex;align-items:center;gap:12px;color:var(--terra)}
+.orn::after{content:"";flex:1;border-top:1px solid var(--line)}
+.orn svg{width:26px;height:26px;flex:none}
+
+/* ---------- lapfej ---------- */
+.fej{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.fej h1{font:900 clamp(34px,11vw,84px)/.95 var(--f-cim);letter-spacing:-.025em;margin:16px 0 8px}
+.alcim{font:400 clamp(16px,4.2vw,20px)/1.35 var(--f-cim);color:var(--soft);margin:0;max-width:28em;text-wrap:balance}
+.fej .orn{margin:14px 0 12px}
+.fzar{border-bottom:3px double var(--rule)}
+
+/* ---------- folytatás ---------- */
+.folyt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;margin:20px 0 0;padding:14px 16px 16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:border-color var(--t)}
+.folyt b{display:block;font:700 19px/1.25 var(--f-cim);text-wrap:balance}
+.folyt .nyil{grid-row:1/3;grid-column:2;font:400 28px/1 var(--f-cim);color:var(--terra);transition:transform var(--t) var(--ease)}
+.folyt .halad{position:absolute;left:0;right:0;bottom:0;width:auto;height:2px}
+@media(hover:hover){.folyt:hover{border-color:var(--soft)}.folyt:hover .nyil{transform:translateX(3px)}}
+
+/* ---------- tartalom ---------- */
+.rovat{margin:36px 0 0;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.lista{list-style:none;margin:0;padding:0}
+.lista>li{border-bottom:1px solid var(--line)}
+.cikk{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:16px;padding:20px 0 22px;text-decoration:none;color:inherit}
+.kep{display:block;position:relative;overflow:hidden;background:var(--tile);aspect-ratio:1}
+.kep img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02);transition:transform .6s var(--ease)}
+.ures{position:absolute;inset:0;display:grid;place-items:center;color:var(--terra)}
+.ures svg{width:34%;max-width:84px;height:auto;opacity:.8}
+.cikk .kep{order:2;align-self:start}
+.cikk h3{font:700 23px/1.12 var(--f-cim);margin:0 0 4px;text-wrap:balance;transition:color var(--t)}
+.cikk .al{font:400 17px/1.3 var(--f-cim);color:var(--soft);margin:0 0 6px}
+.cikk .ki{margin:0;color:var(--soft);font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font:500 13px/1.3 var(--f-ui);color:var(--soft)}
+.halad{display:block;width:64px;height:2px;background:var(--line)}
+.halad i{display:block;height:100%;background:var(--ochre)}
+@media(hover:hover){.cikk:hover h3{color:var(--terra)}.cikk:hover .kep img{transform:scale(1.03)}}
+
+.vezeto .cikk{grid-template-columns:minmax(0,1fr);padding:20px 0 26px}
+.vezeto .cikk .kep{order:-1;aspect-ratio:3/2}
+.vezeto .cikk h3{font-size:clamp(30px,8.4vw,44px);line-height:1.05;margin-top:4px}
+.vezeto .cikk .ki{-webkit-line-clamp:4;color:var(--ink);font-size:17px;line-height:1.6}
+.vezeto .cikk .ki::first-letter{float:left;font:900 3.1em/.8 var(--f-cim);color:var(--terra);margin:.08em .08em 0 0}
+
+/* ---------- lábléc ---------- */
+.lab{margin-top:72px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px)}
+.labsor{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;padding-top:16px}
+.labcim{font:900 26px/1 var(--f-cim);letter-spacing:-.015em;margin:0 0 6px}
+.labsor p{margin:0;color:var(--soft);font-size:16px}
+.link{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1.3 var(--f-ui);color:var(--terra);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color var(--t)}
+.link:hover{color:var(--terra-d);text-decoration-thickness:2px}
+.megj{margin:14px 0 0;font:500 12px/1.5 var(--f-ui);color:var(--soft)}
+
+/* ---------- olvasó: sáv ---------- */
+.csik{position:fixed;top:0;left:0;right:0;height:3px;background:var(--ochre);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.sav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);transition:transform .28s var(--ease)}
+.sav.rejt:not(:focus-within){transform:translateY(-101%)}
+.savsor{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:8px;padding:4px max(calc(var(--pad) - 12px),env(safe-area-inset-right,0px)) 4px max(calc(var(--pad) - 12px),env(safe-area-inset-left,0px))}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:0;background:none;font:500 14px/1 var(--f-ui);color:var(--terra);text-decoration:none;cursor:pointer;transition:background-color var(--t)}
+.gomb:hover{background:var(--tile)}
+.gomb[aria-expanded=true]{background:var(--tile)}
+.savcim{flex:1;text-align:center;font:700 15px/1.3 var(--f-cim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity var(--t)}
+.sav.lent .savcim{opacity:1}
+.meret{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px var(--pad) 12px;border-top:1px solid var(--line)}
+.meret[hidden]{display:none}
+.meret button{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--paper);font-family:var(--f-cim);font-weight:700;line-height:1;cursor:pointer;transition:border-color var(--t),background-color var(--t)}
+.meret button:hover{border-color:var(--soft)}
+.meret button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* ---------- olvasó: cikk ---------- */
+.olv{padding-top:36px}
+.cfej,.szoveg,.vege{max-width:var(--col);margin-left:auto;margin-right:auto}
+.cfej .felirat{margin:0 0 14px}
+.cfej h1{font:900 clamp(34px,9.6vw,64px)/1.04 var(--f-cim);letter-spacing:-.02em;margin:0 0 10px;text-wrap:pretty}
+.cfej .al{font:400 clamp(20px,5.4vw,28px)/1.25 var(--f-cim);color:var(--soft);margin:0 0 20px;text-wrap:balance}
+.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:20px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);font:500 13px/1.4 var(--f-ui);color:var(--soft)}
+.cfej .al+.byline{margin-top:0}
+.byline span:first-child{color:var(--ink)}
+.cfoto{margin:24px calc(-1 * max(var(--pad),env(safe-area-inset-left,0px))) 0;background:var(--tile)}
+.cfoto img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
+
+.szoveg{font-size:calc(var(--fs) * var(--k,1));line-height:var(--lh);padding:32px 0 8px;font-variant-numeric:oldstyle-nums}
+.szoveg p{margin:0;text-indent:1.5em;text-wrap:pretty;hanging-punctuation:first}
+.szoveg p.p0{text-indent:0}
+.szoveg p.p0::first-letter{float:left;font:900 3.6em/.8 var(--f-cim);color:var(--terra);margin:.08em .09em 0 0}
+.szoveg p.dal{text-indent:0;margin:1.2em 0;padding:.8em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-family:var(--f-cim);font-size:.95em;text-wrap:balance}
+
+.vege{padding-top:28px;text-align:center}
+.vege .orn{justify-content:center;margin:0 0 20px}
+.vege .orn::before,.vege .orn::after{content:"";flex:0 1 72px;border-top:1px solid var(--line)}
+.muvelet{display:flex;justify-content:center;flex-wrap:wrap;gap:0 28px;margin:0}
+.muvelet button{border:0;background:none;padding:0;cursor:pointer}
+
+/* ---------- előző / következő ---------- */
+.lapoz{max-width:var(--wide);margin:48px auto 0;display:grid;border-top:3px double var(--rule)}
+.lp{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.lp .felirat{display:block;margin-bottom:6px}
+.lp b{display:block;font:700 21px/1.15 var(--f-cim);text-wrap:balance;transition:color var(--t)}
+.lp.kov{order:-1}
+@media(hover:hover){.lp:hover b{color:var(--terra)}.lp:hover .kep img{transform:scale(1.03)}}
+
+/* ---------- 700px-től ---------- */
+@media(min-width:700px){
+  .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vezeto{grid-column:1/-1}
+  .vezeto .cikk .kep{aspect-ratio:16/9}
+  .lista>li:not(.vezeto) .cikk{grid-template-columns:minmax(0,1fr);padding:24px 0 28px}
+  .lista>li:not(.vezeto) .cikk .kep{order:-1;aspect-ratio:3/2;margin-bottom:6px}
+  .lista>li:not(.vezeto) .cikk h3{font-size:27px}
+  .lista>li:not(.vezeto) .cikk .ki{-webkit-line-clamp:3}
+  .lista>li:nth-child(even){padding-right:28px;border-right:1px solid var(--line)}
+  .lista>li:nth-child(odd):not(.vezeto){padding-left:28px}
+  .cfoto{max-width:var(--wide);margin:36px auto 0}
+  .cfoto img{aspect-ratio:16/9}
+  .lapoz{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp{border-bottom:0;padding:24px 0 8px}
+  .lp.kov{order:0;grid-column:2;grid-template-columns:minmax(0,1fr) 96px;text-align:right}
+  .lp.kov .kep{order:2}
+  .lp.elozo{grid-template-columns:96px minmax(0,1fr);padding-right:28px;border-right:1px solid var(--line)}
+  .lp.kov{padding-left:28px}
+  .lp b{font-size:24px}
+}
+
+/* ---------- 980px-től ---------- */
+@media(min-width:980px){
+  .fej{padding-top:28px}
+  .folyt{max-width:620px}
+  .vezeto .cikk{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:44px;align-items:center;padding:32px 0 36px}
+  .vezeto .cikk .kep{aspect-ratio:4/3}
+  .vezeto .cikk h3{font-size:52px;line-height:1.02}
+  .vezeto .cikk .al{font-size:24px;margin-bottom:14px}
+  .vezeto .cikk .ki{-webkit-line-clamp:8;font-size:18px}
+  .lista>li:not(.vezeto) .cikk h3{font-size:30px}
+  .lista>li:nth-child(even){padding-right:36px}
+  .lista>li:nth-child(odd):not(.vezeto){padding-left:36px}
+  .olv{padding-top:56px}
+  .szoveg{padding-top:44px}
+}
+
+/* ---------- mozgás ---------- */
+@keyframes be{from{opacity:0;transform:translateY(6px)}}
+[data-anim="1"] .fade{animation:be .32s var(--ease) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="app"><div class="lap"><header class="fej"><div class="vv"></div><h1>Lélekmorzsák</h1></header></div></div>
+<div id="app"><div class="lap"><header class="fej"><div class="vv"></div><h1>Lélekmorzsák</h1><p class="alcim">Elbeszélések, novellák Vargáné Balogh Irén tollából</p></header></div></div>
 <script>
 {
 const T=/*ADAT*/[];
+const SZERZO='Vargáné Balogh Irén';
+const FB='https://www.facebook.com/profile.php?id=61573459100637';
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const tar={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const MERETEK=[17,19,21,23];
+const MERETEK=[.9,1,1.12,1.25], MNEV=['Kisebb betű','Alap betűméret','Nagyobb betű','Legnagyobb betű'];
 const ORN=`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="20" cy="11" rx="3.4" ry="8" transform="rotate(${a} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="3.2"/></g><circle cx="20" cy="20" r="1.3" fill="currentColor"/></svg>`;
 let haladas=tar.get('nv-haladas',{});
 let utolso=tar.get('nv-utolso',null);
-let meret=tar.get('nv-meret',1);
+let meret=Math.min(3,Math.max(0,+tar.get('nv-meret',1)||0));
 const pct=id=>Math.round((haladas[id]||0)*100);
-const osszPerc=T.reduce((a,t)=>a+t.perc,0);
-const SZAM=['nulla','Egy','Két','Három','Négy','Öt','Hat','Hét','Nyolc','Kilenc','Tíz'];
 
-function kocka(t){
-  return t.kep?`<img class="tile foto" src="${esc(t.kep)}" alt="" loading="lazy" decoding="async">`:`<span class="tile" aria-hidden="true"></span>`;
+function kep(t,sizes,{eager=false,alt=''}={}){
+  if(!t.kep)return `<span class="ures">${ORN}</span>`;
+  const b=esc(t.kep);
+  return `<img src="${b}-640.jpg" srcset="${b}-320.jpg 320w, ${b}-640.jpg 640w, ${b}-1100.jpg 1100w" sizes="${sizes}" width="${t.w}" height="${t.h}" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 }
-function tetel(t){
-  return `<button class="cikk" data-id="${t.id}">
-    ${kocka(t)}
-    <span><h3>${esc(t.cim)}</h3>${t.alcim?`<span class="al">${esc(t.alcim)}</span>`:''}
-    <span class="ki">${esc(t.p[0])}</span>
-    <span class="sor"><span class="perc">${t.perc} perc olvasás</span>${pct(t.id)>0?`<span class="halad" aria-label="${pct(t.id)}% elolvasva"><i style="width:${pct(t.id)}%"></i></span><span>${pct(t.id)}%</span>`:''}</span></span>
-  </button>`;
+function allapot(t){
+  const p=pct(t.id);
+  if(p>=98)return '<span>Elolvasva</span>';
+  if(p>0)return `<span class="halad" aria-hidden="true"><i style="width:${p}%"></i></span><span>${p}% elolvasva</span>`;
+  return '';
+}
+function kartya(t,lead){
+  const sizes=lead?'(min-width:1240px) 660px, (min-width:980px) 55vw, 100vw':'(min-width:1240px) 560px, (min-width:700px) 46vw, 88px';
+  return `<a class="cikk" href="#olvas-${t.id}" data-id="${t.id}">
+    <span class="kep">${kep(t,sizes,{eager:lead})}</span>
+    <div class="szov"><h3>${esc(t.cim)}</h3>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
+    <p class="ki">${esc(t.p[0])}</p>
+    <p class="sor"><span>${t.perc} perc olvasás</span>${allapot(t)}</p></div>
+  </a>`;
+}
+function lablec(){
+  return `<footer class="lab lap"><div class="vv"></div>
+    <div class="labsor"><div><p class="labcim">Lélekmorzsák</p><p>Elbeszélések, novellák ${SZERZO} tollából</p></div>
+    <a class="link" href="${FB}" target="_blank" rel="noopener">A Lélekmorzsák Facebook-oldala<span class="sr"> (új lapon nyílik)</span></a></div>
+    <p class="megj">Az oldal ezen az eszközön megjegyzi, hol tartasz az olvasásban.</p>
+  </footer>`;
 }
 
-function kezdolap(){
-  document.title='Lélekmorzsák';
+function kezdolap(fokusz){
+  document.title='Lélekmorzsák – Elbeszélések, novellák '+SZERZO+' tollából';
   const u=T.find(t=>t.id===utolso&&pct(t.id)>2&&pct(t.id)<98);
   const [elso,...tobbi]=T;
-  app.innerHTML=`<div class="lap">
+  app.innerHTML=`<div class="lap fade">
   <header class="fej"><div class="vv"></div>
-    <h1>Lélekmorzsák</h1>
-    <p class="alcim">Elbeszélések, novellák Vargáné Balogh Irén tollából</p>
+    <h1 tabindex="-1">Lélekmorzsák</h1>
+    <p class="alcim">Elbeszélések, novellák ${SZERZO} tollából</p>
     <div class="orn">${ORN}</div>
     <div class="fzar"></div>
   </header>
-  ${u?`<button class="folyt" data-id="${u.id}">${kocka(u)}<span><b>Folytatás: ${esc(u.cim)}</b><span>${pct(u.id)}%-nál tartasz</span></span><span class="nyil" aria-hidden="true">›</span></button>`:''}
-  <p class="rovat">Tartalom</p>
-  <ul class="lista"><li class="vezeto">${tetel(elso)}</li>${tobbi.map(t=>`<li>${tetel(t)}</li>`).join('')}</ul>
-  <p class="lab">A felület megjegyzi, hol tartasz az olvasásban.</p>
-  </div>`;
-  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{location.hash='olvas-'+b.dataset.id});
-  window.scrollTo(0,0);
+  <main>
+  ${u?`<a class="folyt" href="#olvas-${u.id}"><span><span class="felirat">Itt hagytad abba · ${pct(u.id)}%</span><b>${esc(u.cim)}</b></span><span class="nyil" aria-hidden="true">›</span><span class="halad" aria-hidden="true"><i style="width:${pct(u.id)}%"></i></span></a>`:''}
+  <section aria-labelledby="tartalom">
+    <h2 class="rovat felirat" id="tartalom">Tartalom</h2>
+    <ul class="lista"><li class="vezeto">${kartya(elso,true)}</li>${tobbi.map(t=>`<li>${kartya(t,false)}</li>`).join('')}</ul>
+  </section>
+  </main>
+  </div>${lablec()}`;
+  const el=fokusz&&app.querySelector(`.cikk[data-id="${fokusz}"]`);
+  if(el){el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}
+  else window.scrollTo(0,0);
 }
 
 function bekezdes(p,i){
-  let c=i===0?'p0':'';
-  if(/^„.*”$/.test(p)&&p.length<220&&i>0)c='dal';
-  else if(/^[—–]/.test(p))c='be';
-  return `<p class="${c}">${esc(p)}</p>`;
+  const c=i===0?'p0':(/^„.*”$/.test(p)&&p.length<220?'dal':'');
+  return `<p${c?` class="${c}"`:''}>${esc(p)}</p>`;
+}
+function lapozo(t,irany){
+  if(!t)return '';
+  return `<a class="lp ${irany}" href="#olvas-${t.id}"><span class="kep">${kep(t,'96px')}</span>
+    <span><span class="felirat">${irany==='kov'?'Következő történet':'Előző történet'}</span><b>${esc(t.cim)}</b></span></a>`;
 }
 
-function olvaso(t){
-  document.title=t.cim;
-  const i=T.indexOf(t),kov=T[(i+1)%T.length];
-  app.innerHTML=`
-  <div class="sav" id="sav"><button class="gomb" id="vissza" aria-label="Vissza a tartalomhoz">‹ Tartalom</button>
-    <span class="savcim">${esc(t.cim)}</span>
-    <button class="gomb" id="aa" aria-label="Betűméret" aria-expanded="false">Aa</button><span class="csik" id="csik"></span></div>
-  <div class="meret" id="meret">${MERETEK.map((m,j)=>`<button data-m="${j}" aria-pressed="${j===meret}" style="font-size:${13+j*2}px">${['Kicsi','Közepes','Nagy','Nagyon nagy'][j]}</button>`).join('')}</div>
-  <div class="lap">
-  <header class="cfej">
-    <p class="rov">Novella</p>
-    <h1>${esc(t.cim)}</h1>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
-    <div class="meta"><span>${i+1}. történet</span><span class="perc">${t.perc} perc olvasás</span></div>
-    ${t.kep?`<figure class="cfoto"><img src="${esc(t.kep)}" alt=""></figure>`:''}
+function olvaso(t,fokuszal){
+  document.title=t.cim+' – Lélekmorzsák';
+  const i=T.indexOf(t),elozo=T[i-1],kov=T[i+1];
+  app.innerHTML=`<div class="csik" id="csik" aria-hidden="true"></div>
+  <header class="sav" id="sav">
+    <div class="savsor">
+      <a class="gomb" href="#"><span aria-hidden="true">‹</span> Tartalom</a>
+      <span class="savcim" aria-hidden="true">${esc(t.cim)}</span>
+      <button class="gomb" id="aa" aria-expanded="false" aria-controls="meret"><span aria-hidden="true">Aa</span><span class="sr">Betűméret</span></button>
+    </div>
+    <div class="meret" id="meret" role="group" aria-label="Betűméret" hidden>${MERETEK.map((m,j)=>`<button data-m="${j}" aria-pressed="${j===meret}" aria-label="${MNEV[j]}" style="font-size:${13+j*3}px">A</button>`).join('')}</div>
   </header>
-  <article id="szoveg" style="--fs:${MERETEK[meret]}px">${t.p.map(bekezdes).join('')}</article>
-  <section class="vege">
-    <div class="orn">${ORN}</div>
-    <p>Vége</p>
-    ${kov.id!==t.id?`<button class="kov" id="kov"><small>Következő novella</small><b>${esc(kov.cim)}</b></button>`:''}
-    <button class="vissza" id="vissza2">Vissza a tartalomhoz</button>
-  </section>
-  </div>`;
-  const sav=document.getElementById('sav'),csik=document.getElementById('csik'),panel=document.getElementById('meret'),aa=document.getElementById('aa');
-  document.getElementById('vissza').onclick=document.getElementById('vissza2').onclick=()=>{location.hash=''};
-  const k=document.getElementById('kov');if(k)k.onclick=()=>{haladas[kov.id]=0;tar.set('nv-haladas',haladas);location.hash='olvas-'+kov.id};
-  aa.onclick=()=>{const ny=panel.classList.toggle('nyitva');aa.setAttribute('aria-expanded',ny)};
+  <main class="lap fade">
+    <article class="olv">
+      <header class="cfej">
+        <p class="felirat">${i+1}. történet</p>
+        <h1 tabindex="-1">${esc(t.cim)}</h1>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
+        <p class="byline"><span>${SZERZO}</span><span>${t.perc} perc olvasás</span></p>
+      </header>
+      ${t.kep?`<figure class="cfoto">${kep(t,'(min-width:1000px) 960px, 100vw',{eager:true,alt:t.alt})}</figure>`:''}
+      <div class="szoveg" id="szoveg" style="--k:${MERETEK[meret]}">${t.p.map(bekezdes).join('')}</div>
+      <footer class="vege">
+        <div class="orn">${ORN}</div>
+        <p class="muvelet"><button class="link" id="oszt" type="button">Megosztás</button><a class="link" href="#">Vissza a tartalomhoz</a></p>
+        <p class="sr" aria-live="polite" id="elo"></p>
+      </footer>
+    </article>
+    ${elozo||kov?`<nav class="lapoz" aria-label="További történetek">${lapozo(elozo,'elozo')}${lapozo(kov,'kov')}</nav>`:''}
+  </main>${lablec()}`;
+
+  const sav=document.getElementById('sav'),csik=document.getElementById('csik'),panel=document.getElementById('meret'),aa=document.getElementById('aa'),szoveg=document.getElementById('szoveg');
+  aa.onclick=()=>{panel.hidden=!panel.hidden;aa.setAttribute('aria-expanded',!panel.hidden);sav.classList.remove('rejt')};
   panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const arany=aranyMost();meret=+b.dataset.m;tar.set('nv-meret',meret);
-    document.getElementById('szoveg').style.setProperty('--fs',MERETEK[meret]+'px');
+    szoveg.style.setProperty('--k',MERETEK[meret]);
     panel.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     gorget(arany);
   });
+  const oszt=document.getElementById('oszt'),elo=document.getElementById('elo');
+  oszt.onclick=async()=>{
+    const url=location.href;
+    try{
+      if(navigator.share){await navigator.share({title:t.cim+' – Lélekmorzsák',url});return}
+      await navigator.clipboard.writeText(url);
+      oszt.textContent='Link kimásolva';elo.textContent='A történet linkje a vágólapra került.';
+      setTimeout(()=>{oszt.textContent='Megosztás'},2400);
+    }catch(e){}
+  };
   utolso=t.id;tar.set('nv-utolso',utolso);
-  let idoz=0;
+  let idoz=0,elozoY=-1;
   const frissit=()=>{
-    const a=aranyMost();csik.style.width=(a*100)+'%';sav.classList.toggle('lent',window.scrollY>200);
+    const y=window.scrollY,a=aranyMost();
+    csik.style.transform=`scaleX(${a})`;
+    sav.classList.toggle('lent',y>240);
+    if(elozoY>=0){
+      if(!panel.hidden||y<120||y<elozoY-6)sav.classList.remove('rejt');
+      else if(y>elozoY+6)sav.classList.add('rejt');
+    }
+    elozoY=y;
     clearTimeout(idoz);idoz=setTimeout(()=>{if(aktiv===t.id){haladas[t.id]=a;tar.set('nv-haladas',haladas)}},250);
   };
   onScroll=frissit;
+  if(fokuszal)document.querySelector('.cfej h1').focus({preventScroll:true});
   const mentett=haladas[t.id]||0;
-  gorget(mentett>0.98?0:mentett);
-  frissit();
+  gorget(mentett>0.98?0:mentett,()=>{elozoY=-1;frissit()});
 }
 function aranyMost(){const h=document.documentElement.scrollHeight-window.innerHeight;return h>0?Math.min(1,Math.max(0,window.scrollY/h)):0}
-function gorget(a){requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-window.innerHeight;window.scrollTo(0,Math.round(a*h))})}
+function gorget(a,utana){requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-window.innerHeight;window.scrollTo(0,Math.round(a*h));if(utana)utana()})}
 
-let onScroll=null,aktiv=null;
+let onScroll=null,aktiv=null,indult=false;
 window.addEventListener('scroll',()=>{if(onScroll)onScroll()},{passive:true});
 function utvonal(){
   const m=/^#olvas-(\d+)$/.exec(location.hash);
   const t=m&&T.find(x=>x.id===+m[1]);
+  const volt=aktiv;
+  app.dataset.anim=indult?'1':'0';
   onScroll=null;
-  if(t){aktiv=t.id;olvaso(t)}else{aktiv=null;kezdolap()}
+  if(t){aktiv=t.id;olvaso(t,indult)}else{aktiv=null;kezdolap(indult?volt:null)}
+  indult=true;
 }
 window.addEventListener('hashchange',utvonal);
 utvonal();

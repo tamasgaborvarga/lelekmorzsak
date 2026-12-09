@@ -15,6 +15,14 @@ META = {
     "05": ("A Nagyhét", "", 0),
 }
 
+# a borítóképek leírása (képernyőolvasóknak)
+ALT = {
+    "01": "Nádkévék és szétterült nád egy hosszú, nyitott fészer előtt a nádtelepen",
+    "02": "Sárga falú falusi templom tornya két fenyő között, előtte kőkereszt",
+    "03": "Filmjelenet: kalapos, betyárruhás férfi beszél egy fiatal lánnyal",
+    "04": "A Kaparó Csárda fehér épülete cégtáblával, előtte faasztalok és padok",
+}
+
 # a felolvasashoz fonetikusan kiirt szavak eredeti, olvasasra valo alakja
 VISSZA = [
     ("Kapás Káeftének", "Kapás Kft.-nek"),
@@ -37,17 +45,21 @@ for f in sorted(NOVELLAK.glob("*.txt")):
     bekezdesek = [re.sub(r"\s+", " ", b).strip() for b in re.split(r"\n\s*\n", szoveg) if b.strip()]
     bekezdesek = bekezdesek[kihagy:]
     szavak = sum(len(b.split()) for b in bekezdesek)
-    kep = ""
+    kep, w, h = "", 0, 0
     forras_kep = ALAP / "boritok" / f"borito_{szam}.jpg"
-    if forras_kep.exists():  # a Facebook-oldal borítóképe, webre kicsinyítve
+    if forras_kep.exists():  # a Facebook-oldal borítóképe, három webes méretben (srcset)
         from PIL import Image
         (ALAP / "kep").mkdir(exist_ok=True)
-        im = Image.open(forras_kep).convert("RGB")
-        im.thumbnail((1100, 1100))
-        im.save(ALAP / "kep" / f"{szam}.jpg", quality=82, optimize=True, progressive=True)
-        kep = f"kep/{szam}.jpg"
+        eredeti = Image.open(forras_kep).convert("RGB")
+        for szel in (320, 640, 1100):
+            im = eredeti.copy()
+            im.thumbnail((szel, szel * 2))
+            im.save(ALAP / "kep" / f"{szam}-{szel}.jpg", quality=80, optimize=True, progressive=True)
+            if szel == 1100:
+                w, h = im.size
+        kep = f"kep/{szam}"
     tortenetek.append({"id": int(szam), "cim": cim, "alcim": alcim, "perc": max(1, round(szavak / 170)),
-                       "kep": kep, "p": bekezdesek})
+                       "kep": kep, "w": w, "h": h, "alt": ALT.get(szam, ""), "p": bekezdesek})
 
 def minta_svg():
     """Lótusz-mandala minta (sáfrány a henna alapon), data URI-ként."""
