@@ -403,7 +403,7 @@ function olvaso(t,fokuszal){
   });
   const oszt=document.getElementById('oszt'),elo=document.getElementById('elo');
   oszt.onclick=async()=>{
-    const url=location.href;
+    const url=new URL('tortenet/'+String(t.id).padStart(2,'0')+'.html',document.baseURI.split('#')[0]).href;
     try{
       if(navigator.share){await navigator.share({title:t.cim+' – Lélekmorzsák',url});return}
       await navigator.clipboard.writeText(url);
@@ -470,7 +470,8 @@ function rolam(fokuszal){
 function utvonal(){
   if(/^#(rolam|kapcsolat)$/.test(location.hash)){onScroll=null;aktiv=null;app.dataset.anim=indult?'1':'0';rolam(indult);indult=true;return}
   if(location.hash==='#tortenetek'){onScroll=null;aktiv=null;app.dataset.anim='0';kezdolap(null);indult=true;return}
-  const m=/^#olvas-(\d+)$/.exec(location.hash);
+  const kezdo=document.documentElement.dataset.tortenet;
+  const m=/^#olvas-(\d+)$/.exec(location.hash)||(!location.hash&&kezdo?[0,kezdo]:null);
   const t=m&&T.find(x=>x.id===+m[1]);
   const volt=aktiv;
   app.dataset.anim=indult?'1':'0';

@@ -98,5 +98,99 @@ tortenetek.sort(key=lambda t: SORREND.index(f"{t['id']:02d}") if f"{t['id']:02d}
 
 adat = json.dumps(tortenetek, ensure_ascii=False).replace("</", "<\\/")
 html = (ALAP / "sablon.html").read_text(encoding="utf-8").replace("/*ADAT*/[]", adat).replace("/*MINTA*/", minta_svg())
-(ALAP / "index.html").write_text(html, encoding="utf-8")
-print("kesz:", ALAP / "index.html", len(html), "bajt;", [(t["cim"], len(t["p"]), t["perc"]) for t in tortenetek])
+
+# ---------- előre legenerált HTML (JavaScript nélkül olvasó programoknak, keresőknek, megosztásnak) ----------
+from html import escape as e
+WEB = "https://tamasgaborvarga.github.io/lelekmorzsak/"
+SZERZO = "Vargáné Balogh Irén"
+ALCIM = f"Elbeszélések, novellák {SZERZO} tollából"
+FEJ_APP = re.search(r'<div id="app">.*?</div></div>\n', html).group(0)
+
+def kivonat(t, n):
+    s = ""
+    for p in t["p"]:
+        s += (" " if s else "") + p
+        if len(s) >= n:
+            break
+    return s
+
+def kepcimke(t, sizes, alt=""):
+    if not t["kep"]:
+        return ""
+    b = t["kep"]
+    return (f'<img src="{b}-640.jpg" srcset="{b}-320.jpg 320w, {b}-640.jpg 640w, {b}-1100.jpg 1100w" sizes="{sizes}" '
+            f'width="{t["w"]}" height="{t["h"]}" alt="{e(alt)}" loading="lazy" decoding="async">')
+
+def link(t):
+    return f'tortenet/{t["id"]:02d}.html'
+
+def kartya(t, n):
+    return (f'<a class="cikk" href="{link(t)}"><span class="kep">{kepcimke(t, "(min-width:700px) 46vw, 88px")}</span>'
+            f'<div class="szov"><h3>{e(t["cim"])}</h3>' + (f'<p class="al">{e(t["alcim"])}</p>' if t["alcim"] else "")
+            + f'<p class="ki">{e(kivonat(t, n))}</p><p class="sor"><span>{t["perc"]} perc olvasás</span></p></div></a>')
+
+LAB = (f'<footer class="lab lap"><div class="vv"></div><div class="labsor"><div><p class="labcim">Lélekmorzsák</p>'
+       f'<p>{ALCIM}</p></div><nav class="menu"><a class="link" href="./#tortenetek">Történetek</a>'
+       f'<a class="link" href="./#rolam">Rólam</a><a class="link" href="./#kapcsolat">Kapcsolat</a></nav></div></footer>')
+
+def elo_kezdolap():
+    elso, kozep, archiv = tortenetek[0], tortenetek[1:5], tortenetek[5:]
+    return ('<div id="app"><div class="lap"><header class="fej"><div class="vv"></div><div class="fejsor"><div>'
+            f'<h1>Lélekmorzsák</h1><p class="alcim">{ALCIM}</p></div>'
+            '<nav class="menu"><a class="link" href="#tortenetek">Történetek</a><a class="link" href="#rolam">Rólam</a>'
+            '<a class="link" href="#kapcsolat">Kapcsolat</a></nav></div><div class="fzar"></div></header><main>'
+            '<section class="bev"><p class="bevszov">Ezen az oldalon általam írt elbeszéléseket, novellákat olvashattok '
+            f'valódi és kitalált személyekkel és helyszínekkel.</p><p class="beval"><span>{SZERZO}</span></p></section>'
+            f'<section><h2 class="rovat felirat">Legújabb</h2><ul class="lista"><li class="vezeto">{kartya(elso, 700)}</li></ul></section>'
+            '<section><h2 class="rovat felirat">Korábban</h2><ul class="lista racs">'
+            + "".join(f"<li>{kartya(t, 260)}</li>" for t in kozep) + '</ul></section>'
+            '<section><h2 class="rovat felirat">Archívum</h2><ol class="arch">'
+            + "".join(f'<li><a class="asor" href="{link(t)}"><span class="acim"><h3>{e(t["cim"])}</h3>'
+                      + (f'<span class="al">{e(t["alcim"])}</span>' if t["alcim"] else "")
+                      + f'</span><span class="aki">{e(kivonat(t, 260))}</span><span class="ameta"><span>{t["perc"]} perc</span></span></a></li>'
+                      for t in archiv) + '</ol></section></main></div>' + LAB + '</div>\n')
+
+def elo_tortenet(t, i):
+    elozo = tortenetek[i - 1] if i > 0 else None
+    kov = tortenetek[i + 1] if i + 1 < len(tortenetek) else None
+    def lp(x, cimke, cls):
+        return f'<a class="lp {cls}" href="{link(x)}"><span><span class="felirat">{cimke}</span><b>{e(x["cim"])}</b></span></a>' if x else ""
+    bek = "".join(f"<p>{e(p)}</p>" for p in t["p"])
+    figura = (f'<figure class="cfoto">{kepcimke(t, "(min-width:1000px) 960px, 100vw", t["alt"])}'
+              + (f'<figcaption>{e(t["fel"])}</figcaption>' if t["fel"] else "") + '</figure>') if t["kep"] else ""
+    return ('<div id="app"><header class="sav"><div class="savsor"><a class="gomb" href="./">‹ Lélekmorzsák</a></div></header>'
+            '<main class="lap"><article class="olv"><header class="cfej"><p class="felirat">Lélekmorzsák</p>'
+            f'<h1>{e(t["cim"])}</h1>' + (f'<p class="al">{e(t["alcim"])}</p>' if t["alcim"] else "")
+            + f'<p class="byline"><span>{SZERZO}</span><span>{t["perc"]} perc olvasás</span></p></header>{figura}'
+            f'<div class="szoveg">{bek}</div></article>'
+            f'<nav class="lapoz" aria-label="További történetek">{lp(elozo, "Előző történet", "elozo")}{lp(kov, "Következő történet", "kov")}</nav>'
+            '</main>' + LAB + '</div>\n')
+
+def meta_csere(doc, cim, leiras, url, kep):
+    doc = re.sub(r"<title>.*?</title>", f"<title>{e(cim)}</title>", doc, count=1)
+    doc = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(leiras)}">', doc, count=1)
+    doc = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(cim)}">', doc, count=1)
+    doc = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(leiras)}">', doc, count=1)
+    doc = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{WEB}{kep}">', doc, count=1)
+    return doc.replace('<meta property="og:locale"', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:locale"', 1)
+
+fo = meta_csere(html.replace(FEJ_APP, elo_kezdolap(), 1), f"Lélekmorzsák – {ALCIM}",
+                f"Lélekmorzsák: {ALCIM}. " + ", ".join(t["cim"] for t in tortenetek) + ".", WEB,
+                (tortenetek[0]["kep"] or "kep/01") + "-1100.jpg")
+(ALAP / "index.html").write_text(fo, encoding="utf-8")
+
+(ALAP / "tortenet").mkdir(exist_ok=True)
+for i, t in enumerate(tortenetek):
+    url = f"{WEB}{link(t)}"
+    lap = html.replace(FEJ_APP, elo_tortenet(t, i), 1)
+    lap = lap.replace('<html lang="hu">', f'<html lang="hu" data-tortenet="{t["id"]}">', 1)
+    lap = lap.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
+    lap = meta_csere(lap, f'{t["cim"]} – Lélekmorzsák', f'{t["cim"]}' + (f' ({t["alcim"]})' if t["alcim"] else "")
+                     + f' – {SZERZO} elbeszélése. {kivonat(t, 160)[:200]}…', url, (t["kep"] or "kep/01") + "-1100.jpg")
+    lap = lap.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+    (ALAP / link(t)).write_text(lap, encoding="utf-8")
+
+(ALAP / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + f"  <url><loc>{WEB}</loc></url>\n" + "".join(f"  <url><loc>{WEB}{link(t)}</loc></url>\n" for t in tortenetek)
+    + "</urlset>\n", encoding="utf-8")
+print("kesz:", ALAP / "index.html", len(fo), "bajt;", [(t["cim"], len(t["p"]), t["perc"]) for t in tortenetek])
