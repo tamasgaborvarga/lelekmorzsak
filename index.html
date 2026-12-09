@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lélekmorzsák – Elbeszélések, novellák Vargáné Balogh Irén tollából</title>
 <meta name="description" content="Lélekmorzsák: Elbeszélések, novellák Vargáné Balogh Irén tollából. A Nagyhét, Disznóvágás Karácsony idején, Simi labda és tiki-taki, Dohánytörés, A Csukás Kft., A bérmálkozás, Ménes, indul!, Gyere kisjányom, veszek neked bambit!, Nincs ott sëmmi!, Ki gépen száll fölébe, annak térkép e táj.">
-<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
-<script>try{var t=JSON.parse(localStorage.getItem('nv-tema'));if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+<meta name="theme-color" content="#f4eee2">
+<script>try{var t=JSON.parse(localStorage.getItem('nv-tema'));if(t){document.documentElement.dataset.tema=t;if(t==='sotet')document.querySelector('meta[name=theme-color]').content='#1b1815'}}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lélekmorzsák – Elbeszélések, novellák Vargáné Balogh Irén tollából">
 <meta property="og:description" content="Lélekmorzsák: Elbeszélések, novellák Vargáné Balogh Irén tollából. A Nagyhét, Disznóvágás Karácsony idején, Simi labda és tiki-taki, Dohánytörés, A Csukás Kft., A bérmálkozás, Ménes, indul!, Gyere kisjányom, veszek neked bambit!, Nincs ott sëmmi!, Ki gépen száll fölébe, annak térkép e táj.">
@@ -43,19 +42,12 @@
   --fs:18px; --lh:1.75;
   --ease:cubic-bezier(.2,.7,.2,1); --t:.18s;
 }
-@media(prefers-color-scheme:dark){:root:not([data-tema=vilagos]){
-  color-scheme:dark;
-  --bg:#16120e; --paper:#1e1914; --tile:#2a221b;
-  --ink:#ebe2d2; --soft:#a8998a; --line:#3b3128; --rule:#ebe2d2;
-  --terra:#e58a62; --terra-d:#f2a684; --ochre:#d9a24a;
-}}
 :root[data-tema=sotet]{
   color-scheme:dark;
-  --bg:#16120e; --paper:#1e1914; --tile:#2a221b;
-  --ink:#ebe2d2; --soft:#a8998a; --line:#3b3128; --rule:#ebe2d2;
-  --terra:#e58a62; --terra-d:#f2a684; --ochre:#d9a24a;
+  --bg:#1b1815; --paper:#221e1a; --tile:#2c2620;
+  --ink:#d9d0c1; --soft:#a59a8a; --line:#3a332b; --rule:#8a8073;
+  --terra:#d9906c; --terra-d:#e8a888; --ochre:#c99a4e;
 }
-@media(prefers-color-scheme:dark){:root:not([data-tema=vilagos]) :is(.kep,.cfoto,.portre) img{filter:saturate(.8) brightness(.86)}}
 :root[data-tema=sotet] :is(.kep,.cfoto,.portre) img{filter:saturate(.8) brightness(.86)}
 .tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
 .tema .ik{width:20px;height:20px;margin:0}
@@ -376,15 +368,15 @@ const IK={
   hold:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   nap:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
 };
-const sotetMq=matchMedia('(prefers-color-scheme: dark)');
-const sotetE=()=>{const t=document.documentElement.dataset.tema;return t?t==='sotet':sotetMq.matches};
+const sotetE=()=>document.documentElement.dataset.tema==='sotet';
 const temaGomb=()=>`<button class="tema" type="button" aria-label="${sotetE()?'Világos megjelenés':'Sötét megjelenés'}">${ik(sotetE()?'nap':'hold')}</button>`;
 function temaFrissit(){document.querySelectorAll('.tema').forEach(b=>b.outerHTML=temaGomb())}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.tema');if(!b)return;
   const uj=sotetE()?'vilagos':'sotet';document.documentElement.dataset.tema=uj;
   try{localStorage.setItem('nv-tema',JSON.stringify(uj))}catch(e){}
+  document.querySelector('meta[name=theme-color]').content=uj==='sotet'?'#1b1815':'#f4eee2';
   temaFrissit();const m=document.querySelector('.tema');if(m)m.focus()});
-sotetMq.addEventListener('change',()=>{if(!document.documentElement.dataset.tema)temaFrissit()});
+
 const ik=n=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 const FB='https://www.facebook.com/profile.php?id=61573459100637';
 const app=document.getElementById('app');
