@@ -19,11 +19,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f4eee2'/%3E%3Cg fill='none' stroke='%23a3431f' stroke-width='2.2'%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(300 20 20)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
 /* VOICE   meghitt, de rendezett: egy család emlékei, irodalmi melléklet hangján
    IDEA    vasárnapi irodalmi melléklet: newsprint papír, fejléc vastag-vékony vonalakkal, cikkek vonallal elválasztva
-   TYPE    Fraunces címek (lágyított, SOFT 100) · Newsreader folyószöveg · Libre Franklin a kezelőfelület apró feliratai
+   TYPE    Young Serif címek · Newsreader folyószöveg · Libre Franklin a kezelőfelület apró feliratai
    COLOUR  newsprint alap, majdnem fekete tinta; terrakotta a kiemelés, okker csak a haladás
    LAYOUT  telefon: egy hasáb, kép a sor végén; 700px-től kéthasábos tartalom; 980px-től vezető cikk kép mellett
    READ    olvasóhasáb 680px, 18/19/20px betű, 1.75 sorköz, bekezdésbehúzás (könyvszedés) */
@@ -34,7 +34,7 @@
   --bg:#f4eee2; --paper:#faf6ee; --tile:#ecdfc6;
   --ink:#1e1913; --soft:#5f5446; --line:#d9ccb5; --rule:#1e1913;
   --terra:#a3431f; --terra-d:#7f3216; --ochre:#c48a2c;
-  --f-cim:Fraunces,Georgia,serif;
+  --f-cim:"Young Serif",Georgia,serif;
   --f-szov:Newsreader,Georgia,serif;
   --f-ui:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:clamp(20px,5.6vw,40px);
@@ -71,7 +71,6 @@ button{font:inherit;color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 h1:focus{outline:none}
-h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.alairas{font-variation-settings:"SOFT" 100;font-optical-sizing:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lap{max-width:var(--max);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .felirat{font:600 12px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
@@ -83,7 +82,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 /* ---------- lapfej ---------- */
 .fej{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .fej h1{font:900 clamp(30px,8.6vw,60px)/1 var(--f-cim);letter-spacing:-.02em;margin:14px 0 6px}
-.alcim{font:400 clamp(15px,3.9vw,18px)/1.35 var(--f-cim);color:var(--soft);margin:0;max-width:28em;text-wrap:balance}
+.alcim{font:400 clamp(15px,3.9vw,18px)/1.35 var(--f-szov);color:var(--soft);margin:0;max-width:28em;text-wrap:balance}
 .fej .orn{margin:10px 0 10px}
 .fzar{border-bottom:3px double var(--rule)}
 
@@ -127,7 +126,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 .racs .nyito,.vezeto .nyito{display:block;font:400 clamp(22px,2.6vw,32px)/1.25 var(--f-cim);color:var(--ink);text-wrap:balance}}
 .cikk .kep{order:2;align-self:start}
 .cikk h3{font:700 23px/1.12 var(--f-cim);margin:0 0 4px;text-wrap:balance;transition:color var(--t)}
-.cikk .al{font:400 17px/1.3 var(--f-cim);color:var(--soft);margin:0 0 6px}
+.cikk .al{font:400 17px/1.3 var(--f-szov);color:var(--soft);margin:0 0 6px}
 .cikk .ki{margin:0;color:var(--soft);font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sor time::after,.ameta time::after{content:"·";margin-left:12px}
 .sor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font:500 13px/1.3 var(--f-ui);color:var(--soft)}
@@ -143,7 +142,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 
 /* ---------- bevezető ---------- */
 .bev{padding:28px 0 4px;max-width:40em}
-.bevszov{margin:0;font:400 clamp(20px,5.2vw,27px)/1.4 var(--f-cim);color:var(--ink);text-wrap:pretty}
+.bevszov{margin:0;font:400 clamp(20px,5.2vw,27px)/1.4 var(--f-szov);color:var(--ink);text-wrap:pretty}
 .beval{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:8px 0 0;font:500 13px/1.3 var(--f-ui);color:var(--soft)}
 .beval span::before{content:"— "}
 @media(max-width:699px){.bev{display:none}}
@@ -154,7 +153,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 .arch li{border-bottom:1px solid var(--line)}
 .asor{display:grid;gap:6px;padding:18px 0 20px;text-decoration:none}
 .acim h3{font:700 22px/1.15 var(--f-cim);margin:0;text-wrap:balance;transition:color var(--t)}
-.acim .al{display:block;font:400 16px/1.3 var(--f-cim);color:var(--soft);margin-top:4px}
+.acim .al{display:block;font:400 16px/1.3 var(--f-szov);color:var(--soft);margin-top:4px}
 .aki{color:var(--soft);font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ameta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:500 13px/1.3 var(--f-ui);color:var(--soft)}
 @media(hover:hover){.asor:hover h3{color:var(--terra)}}
@@ -196,7 +195,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 .cfej,.szoveg,.vege{max-width:var(--col);margin-left:auto;margin-right:auto}
 .cfej .felirat{margin:0 0 14px}
 .cfej h1{font:900 clamp(34px,9.6vw,64px)/1.04 var(--f-cim);letter-spacing:-.02em;margin:0 0 10px;text-wrap:pretty}
-.cfej .al{font:400 clamp(20px,5.4vw,28px)/1.25 var(--f-cim);color:var(--soft);margin:0 0 20px;text-wrap:balance}
+.cfej .al{font:400 clamp(20px,5.4vw,28px)/1.25 var(--f-szov);color:var(--soft);margin:0 0 20px;text-wrap:balance}
 .byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);font:500 13px/1.4 var(--f-ui);color:var(--soft)}
 .cfej .al+.byline{margin-top:0}
 .byline{justify-content:flex-start}
@@ -231,7 +230,7 @@ h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.al
 .rolam{padding-top:36px}
 .szoveg.rolamszoveg p{text-indent:0;margin:0 0 .7em}
 @media(min-width:980px){.rolam{padding-top:56px}}
-.szoveg p.alairas{margin-top:1em;text-indent:0;font-family:var(--f-cim)}
+.szoveg p.alairas{margin-top:1em;text-indent:0;font-family:var(--f-szov)}
 .kapcsolat{padding-top:48px}
 .kapcslista{margin:0}
 .kapcslista>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;border-bottom:1px solid var(--line);min-height:56px}
