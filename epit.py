@@ -148,8 +148,6 @@ def elo_kezdolap():
             f'<h1>Lélekmorzsák</h1><p class="alcim">{ALCIM}</p></div>'
             '<nav class="menu"><a class="link" href="#tortenetek">Történetek</a><a class="link" href="#rolam">Rólam</a>'
             '<a class="link" href="#kapcsolat">Kapcsolat</a></nav></div><div class="fzar"></div></header><main>'
-            '<section class="bev"><p class="bevszov">Ezen az oldalon általam írt elbeszéléseket, novellákat olvashattok '
-            f'valódi és kitalált személyekkel és helyszínekkel.</p><p class="beval"><span>{SZERZO}</span></p></section>'
             f'<section><h2 class="rovat felirat">Legújabb</h2><ul class="lista"><li class="vezeto">{kartya(elso, 700)}</li></ul></section>'
             '<section><h2 class="rovat felirat">Korábban</h2><ul class="lista racs">'
             + "".join(f"<li>{kartya(t, 260)}</li>" for t in kozep) + '</ul></section>'

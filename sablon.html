@@ -441,10 +441,6 @@ function kezdolap(fokusz){
     <div class="fzar"></div>
   </header>
   <main>
-  <section class="bev" aria-label="Bevezető">
-    <p class="bevszov">Ezen az oldalon általam írt elbeszéléseket, novellákat olvashattok valódi és kitalált személyekkel és helyszínekkel.</p>
-    <p class="beval"><span>${SZERZO}</span><a class="link" href="#rolam">A szerzőről</a></p>
-  </section>
   ${u?`<a class="folyt" href="#olvas-${u.id}"><span><span class="felirat">Itt hagytad abba · ${pct(u.id)}%</span><b>${esc(u.cim)}</b></span><span class="nyil" aria-hidden="true">›</span><span class="halad" aria-hidden="true"><i style="width:${pct(u.id)}%"></i></span></a>`:''}
   <section aria-labelledby="tortenetek">
     <h2 class="rovat felirat" id="tortenetek" tabindex="-1">Legújabb</h2>
