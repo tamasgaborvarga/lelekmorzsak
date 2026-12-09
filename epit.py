@@ -159,7 +159,7 @@ def elo_tortenet(t, i):
     figura = (f'<figure class="cfoto">{kepcimke(t, "(min-width:1000px) 960px, 100vw", t["alt"])}'
               + (f'<figcaption>{e(t["fel"])}</figcaption>' if t["fel"] else "") + '</figure>') if t["kep"] else ""
     return ('<div id="app"><header class="sav"><div class="savsor"><a class="gomb" href="./">‹ Lélekmorzsák</a></div></header>'
-            '<main class="lap"><article class="olv"><header class="cfej"><p class="felirat">Lélekmorzsák</p>'
+            '<main class="lap"><article class="olv"><header class="cfej">'
             f'<h1>{e(t["cim"])}</h1>' + (f'<p class="al">{e(t["alcim"])}</p>' if t["alcim"] else "")
             + f'<p class="byline"><span>{SZERZO}</span><span>{t["perc"]} perc olvasás</span></p></header>{figura}'
             f'<div class="szoveg">{bek}</div></article>'
