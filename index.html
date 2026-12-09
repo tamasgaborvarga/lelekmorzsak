@@ -67,6 +67,18 @@ h1:focus{outline:none}
 .fej .orn{margin:10px 0 10px}
 .fzar{border-bottom:3px double var(--rule)}
 
+/* mobilon egyszerűbb lapfej: cím + menügomb, alatta az alcím, egyetlen vonal */
+@media(max-width:699px){
+  .fej{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+  .fej>.vv,.fej>.orn{display:none}
+  .fejsor{align-items:center}
+  .fej h1{font-size:30px;margin:0;letter-spacing:-.015em}
+  .js .fej .hamb{margin:0 -10px 0 0}
+  .fej .alcim{font-size:14.5px;margin-top:6px;max-width:none}
+  .fzar{border-bottom:1px solid var(--rule);margin-top:14px}
+  .bev{padding-top:24px}
+}
+
 /* ---------- folytatás ---------- */
 .folyt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;margin:20px 0 0;padding:14px 16px 16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:border-color var(--t)}
 .folyt b{display:block;font:700 19px/1.25 var(--f-cim);text-wrap:balance}
