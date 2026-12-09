@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lélekmorzsák – Elbeszélések, novellák Vargáné Balogh Irén tollából</title>
 <meta name="description" content="Lélekmorzsák: elbeszélések, novellák Vargáné Balogh Irén tollából – falusi gyerekkori történetek, nyugodt, újságszerű olvasófelületen.">
-<meta name="theme-color" content="#f4eee2">
+<meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+<script>try{var t=JSON.parse(localStorage.getItem('nv-tema'));if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lélekmorzsák">
 <meta property="og:description" content="Elbeszélések, novellák Vargáné Balogh Irén tollából">
@@ -15,11 +17,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f4eee2'/%3E%3Cg fill='none' stroke='%23a3431f' stroke-width='2.2'%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='11' rx='3.4' ry='8' transform='rotate(300 20 20)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&display=swap" rel="stylesheet">
 <style>
 /* VOICE   meghitt, de rendezett: egy család emlékei, irodalmi melléklet hangján
    IDEA    vasárnapi irodalmi melléklet: newsprint papír, fejléc vastag-vékony vonalakkal, cikkek vonallal elválasztva
-   TYPE    Playfair Display címek · Newsreader folyószöveg · Libre Franklin a kezelőfelület apró feliratai
+   TYPE    Fraunces címek (lágyított, SOFT 100) · Newsreader folyószöveg · Libre Franklin a kezelőfelület apró feliratai
    COLOUR  newsprint alap, majdnem fekete tinta; terrakotta a kiemelés, okker csak a haladás
    LAYOUT  telefon: egy hasáb, kép a sor végén; 700px-től kéthasábos tartalom; 980px-től vezető cikk kép mellett
    READ    olvasóhasáb 680px, 18/19/20px betű, 1.75 sorköz, bekezdésbehúzás (könyvszedés) */
@@ -30,7 +32,7 @@
   --bg:#f4eee2; --paper:#faf6ee; --tile:#ecdfc6;
   --ink:#1e1913; --soft:#5f5446; --line:#d9ccb5; --rule:#1e1913;
   --terra:#a3431f; --terra-d:#7f3216; --ochre:#c48a2c;
-  --f-cim:"Playfair Display",Georgia,serif;
+  --f-cim:Fraunces,Georgia,serif;
   --f-szov:Newsreader,Georgia,serif;
   --f-ui:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
   --pad:clamp(20px,5.6vw,40px);
@@ -38,6 +40,23 @@
   --fs:18px; --lh:1.75;
   --ease:cubic-bezier(.2,.7,.2,1); --t:.18s;
 }
+@media(prefers-color-scheme:dark){:root:not([data-tema=vilagos]){
+  color-scheme:dark;
+  --bg:#16120e; --paper:#1e1914; --tile:#2a221b;
+  --ink:#ebe2d2; --soft:#a8998a; --line:#3b3128; --rule:#ebe2d2;
+  --terra:#e58a62; --terra-d:#f2a684; --ochre:#d9a24a;
+}}
+:root[data-tema=sotet]{
+  color-scheme:dark;
+  --bg:#16120e; --paper:#1e1914; --tile:#2a221b;
+  --ink:#ebe2d2; --soft:#a8998a; --line:#3b3128; --rule:#ebe2d2;
+  --terra:#e58a62; --terra-d:#f2a684; --ochre:#d9a24a;
+}
+@media(prefers-color-scheme:dark){:root:not([data-tema=vilagos]) :is(.kep,.cfoto,.portre) img{filter:saturate(.8) brightness(.86)}}
+:root[data-tema=sotet] :is(.kep,.cfoto,.portre) img{filter:saturate(.8) brightness(.86)}
+.tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;flex:none}
+.tema .ik{width:20px;height:20px;margin:0}
+.fej .tema{margin:0 -6px 0 0}
 @media(min-width:700px){:root{--fs:19px}}
 @media(min-width:980px){:root{--fs:20px}}
 
@@ -50,6 +69,7 @@ button{font:inherit;color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 h1:focus{outline:none}
+h1,h2,h3,.labcim,.savcim,.lp b,.folyt b,.bevszov,.alcim,.cfej .al,.al,.nyito,.alairas{font-variation-settings:"SOFT" 100;font-optical-sizing:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lap{max-width:var(--max);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right,0px)) 0 max(var(--pad),env(safe-area-inset-left,0px))}
 .felirat{font:600 12px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
@@ -181,7 +201,7 @@ h1:focus{outline:none}
 .byline span:first-child{color:var(--ink);flex-basis:100%}
 .byline time::after{content:"·";margin-left:12px}
 @media(min-width:980px){.olv .byline time::after{content:none}.olv .byline span:first-child{flex-basis:auto}}
-.fejsor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:16px}
+.fejsor{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;column-gap:4px}
 .menu{display:flex;gap:20px}
 .hamb{display:none}
 .js .fej .hamb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:12px -10px 0 0;border:0;background:none;color:var(--ink);cursor:pointer}
@@ -194,7 +214,8 @@ h1:focus{outline:none}
 .fej .menu.nyitva a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font:400 21px/1.2 var(--f-cim);color:var(--ink);text-decoration:none}
 .fej .menu.nyitva a::after{content:"›";margin-left:auto;color:var(--terra);font-size:24px}
 @media(min-width:700px){
-  .fejsor{align-items:end}
+  .fejsor{align-items:end;column-gap:16px}
+  .fej .tema{order:3;margin:0 -10px -8px 0}
   .js .fej .hamb{display:none}
   .js .fej .menu,.js .fej .menu.nyitva{display:flex;grid-column:auto;margin:0 0 -8px;border:0}
   .fej .menu.nyitva a{display:inline-flex;min-height:44px;border:0;font:500 14px/1.3 var(--f-ui);color:var(--terra);text-decoration:underline}
@@ -349,8 +370,19 @@ const IK={
           :'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
   lista:'<path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h12"/>',
   level:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-  fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'
+  fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  hold:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  nap:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
 };
+const sotetMq=matchMedia('(prefers-color-scheme: dark)');
+const sotetE=()=>{const t=document.documentElement.dataset.tema;return t?t==='sotet':sotetMq.matches};
+const temaGomb=()=>`<button class="tema" type="button" aria-label="${sotetE()?'Világos megjelenés':'Sötét megjelenés'}">${ik(sotetE()?'nap':'hold')}</button>`;
+function temaFrissit(){document.querySelectorAll('.tema').forEach(b=>b.outerHTML=temaGomb())}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.tema');if(!b)return;
+  const uj=sotetE()?'vilagos':'sotet';document.documentElement.dataset.tema=uj;
+  try{localStorage.setItem('nv-tema',JSON.stringify(uj))}catch(e){}
+  temaFrissit();const m=document.querySelector('.tema');if(m)m.focus()});
+sotetMq.addEventListener('change',()=>{if(!document.documentElement.dataset.tema)temaFrissit()});
 const ik=n=>`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 const FB='https://www.facebook.com/profile.php?id=61573459100637';
 const app=document.getElementById('app');
@@ -385,7 +417,7 @@ function kartya(t,lead){
   </a>`;
 }
 function menu(fej){
-  return `${fej?`<button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>`:''}<nav class="menu"${fej?' id="fomenu"':''} aria-label="Fő navigáció"><a class="link" href="#tortenetek">Történetek</a><a class="link" href="#rolam">Rólam</a><a class="link" href="#kapcsolat">Kapcsolat</a></nav>`;
+  return `${fej?temaGomb()+`<button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü"><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>`:''}<nav class="menu"${fej?' id="fomenu"':''} aria-label="Fő navigáció"><a class="link" href="#tortenetek">Történetek</a><a class="link" href="#rolam">Rólam</a><a class="link" href="#kapcsolat">Kapcsolat</a></nav>`;
 }
 function email(){return ['irenvarga66','gmail.com'].join('@')}
 function lablec(){
@@ -460,6 +492,7 @@ function olvaso(t,fokuszal){
       <a class="gomb" href="#">${ik('vissza')}Tartalom</a>
       <span class="savcim" aria-hidden="true">${esc(t.cim)}</span>
       <span class="hatra" id="mhalad" aria-hidden="true"></span>
+      ${temaGomb()}
       <button class="gomb" id="aa" aria-expanded="false" aria-controls="meret"><span aria-hidden="true">Aa</span><span class="sr">Betűméret</span></button>
     </div>
     <div class="meret" id="meret" role="group" aria-label="Betűméret" hidden><button data-d="-1" aria-label="Kisebb betű" style="font-size:14px">A−</button><span class="mjel" id="mjel" role="status" aria-label="${MNEV[meret]}">${MERETEK.map((m,j)=>`<i class="${j<=meret?'be':''}"></i>`).join('')}</span><button data-d="1" aria-label="Nagyobb betű" style="font-size:20px">A+</button></div>
