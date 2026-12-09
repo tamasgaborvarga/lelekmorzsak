@@ -13,6 +13,17 @@ META = {
     "03": ("Ménes, indul!", "Djokó", 0),
     "04": ("Gyere kisjányom, veszek neked bambit!", "A Kaparó Csárda", 1),
     "05": ("A Nagyhét", "", 0),
+    "06": ("Ki gépen száll fölébe, annak térkép e táj", "A Hortobágy Kapuja", 0),
+    "07": ("Nincs ott sëmmi!", "Ohatpuszta-Kócs", 0),
+    "08": ("Dohánytörés", "", 0),
+    "09": ("Simi labda és tiki-taki", "", 0),
+    "10": ("Disznóvágás Karácsony idején", "", 0),
+}
+
+# képaláírás (a Facebook-bejegyzésben megadott fotóadat)
+KEPALA = {
+    "01": "Fotó: Kapás Józsefné Erika",
+    "06": "Hortobágyi halastó, 2025. február 1.",
 }
 
 # a borítóképek leírása (képernyőolvasóknak)
@@ -21,6 +32,10 @@ ALT = {
     "02": "Sárga falú falusi templom tornya két fenyő között, előtte kőkereszt",
     "03": "Filmjelenet: kalapos, betyárruhás férfi beszél egy fiatal lánnyal",
     "04": "A Kaparó Csárda fehér épülete cégtáblával, előtte faasztalok és padok",
+    "06": "Nádbugák ellenfényben, a nap alacsonyan áll a víz fölött",
+    "07": "Naplemente a pusztai halastó fölött, a vízen és az égen madárcsapat",
+    "08": "Kendős idős asszony dohányleveleket tör a virágzó dohányföldön",
+    "09": "Piros-sárga csíkos vattacukros és popcornos kocsi a búcsúban",
 }
 
 # a felolvasashoz fonetikusan kiirt szavak eredeti, olvasasra valo alakja
@@ -59,7 +74,7 @@ for f in sorted(NOVELLAK.glob("*.txt")):
                 w, h = im.size
         kep = f"kep/{szam}"
     tortenetek.append({"id": int(szam), "cim": cim, "alcim": alcim, "perc": max(1, round(szavak / 170)),
-                       "kep": kep, "w": w, "h": h, "alt": ALT.get(szam, ""), "p": bekezdesek})
+                       "kep": kep, "w": w, "h": h, "alt": ALT.get(szam, ""), "fel": KEPALA.get(szam, ""),"p": bekezdesek})
 
 def minta_svg():
     """Lótusz-mandala minta (sáfrány a henna alapon), data URI-ként."""

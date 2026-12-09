@@ -133,6 +133,8 @@ h1:focus{outline:none}
 .cfoto{margin:24px calc(-1 * max(var(--pad),env(safe-area-inset-left,0px))) 0;background:var(--tile)}
 .cfoto img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.02)}
 
+.cfoto figcaption{padding:8px max(var(--pad),env(safe-area-inset-left,0px)) 0;background:var(--bg);font:500 12px/1.4 var(--f-ui);color:var(--soft)}
+@media(min-width:700px){.cfoto figcaption{padding:8px 0 0}}
 .szoveg{font-size:calc(var(--fs) * var(--k,1));line-height:var(--lh);padding:32px 0 8px;font-variant-numeric:oldstyle-nums}
 .szoveg p{margin:0;text-indent:1.5em;text-wrap:pretty;hanging-punctuation:first}
 .szoveg p.p0{text-indent:0}
@@ -295,7 +297,7 @@ function olvaso(t,fokuszal){
         <h1 tabindex="-1">${esc(t.cim)}</h1>${t.alcim?`<p class="al">${esc(t.alcim)}</p>`:''}
         <p class="byline"><span>${SZERZO}</span><span>${t.perc} perc olvasás</span></p>
       </header>
-      ${t.kep?`<figure class="cfoto">${kep(t,'(min-width:1000px) 960px, 100vw',{eager:true,alt:t.alt})}</figure>`:''}
+      ${t.kep?`<figure class="cfoto">${kep(t,'(min-width:1000px) 960px, 100vw',{eager:true,alt:t.alt})}${t.fel?`<figcaption>${esc(t.fel)}</figcaption>`:''}</figure>`:''}
       <div class="szoveg" id="szoveg" style="--k:${MERETEK[meret]}">${t.p.map(bekezdes).join('')}</div>
       <footer class="vege">
         <div class="orn">${ORN}</div>
